@@ -1265,7 +1265,10 @@ const SITE_DATA = {
 
       // 公众号存档。folder 指向每篇文章的目录，内含 index.html、images/ 及可选的 PDF。
       wechatArticles: [
-        {"title": "随便写写 || 由奥德赛想到的", "date": "2026-08-18", "author": "亚历山大附中", "category": "随便写写", "summary": "人能否在命运的间隙里，寻得一种应然之命？", "folder": "wechat/2026/odyssey/", "wechatUrl": "https://mp.weixin.qq.com/s/Zp7xi3GTRAiGmgcdvLLucA", "pdf": "original.pdf"}
+        {"title": "随便写写 || 由奥德赛想到的", "date": "2026-08-18", "author": "亚历山大附中", "category": "随便写写", "summary": "人能否在命运的间隙里，寻得一种应然之命？", "folder": "wechat/2026/odyssey/", "wechatUrl": "https://mp.weixin.qq.com/s/Zp7xi3GTRAiGmgcdvLLucA", "pdf": "original.pdf"},
+        {"title": "牛来何以为牛来：“来”的文明史考察", "date": "2026-08-18", "author": "", "category": "随便写写", "summary": "“来”既是方向，也是命运。东西方文明数千年的跋涉，最终被压缩为一个最朴素的事实：牛来了。", "folder": "wechat/2026/niulai/", "wechatUrl": "https://mp.weixin.qq.com/s/ytQ3kHV8ZGXNjnoaZQwuAA", "pdf": "original.pdf"},
+        {"title": "读书 || 【自用·梳理】沃格林《新政治科学》", "date": "2026-08-12", "author": "亚历山大附中", "category": "读书", "summary": "《新政治科学》以“代表”与“真理”为线索，梳理古典哲学、基督教与现代政治的精神变迁。沃格林将现代性诊断为“灵知主义”：人试图把超越领域的救赎与完满移入历史，并借进步、乌托邦和革命加以实现。全书最终呼吁重新面向实在、灵魂秩序与超越经验。", "folder": "wechat/2026/new-science-of-politics/", "wechatUrl": "https://mp.weixin.qq.com/s/mDejcYBROKmWa5Bovd6McA", "pdf": "original.pdf"},
+        {"title": "Felix Steilen | 胡安·多诺索·科尔特斯与政治神学", "date": "2026-01-13", "author": "", "category": "译文", "summary": "文章通过分析胡安·多诺索·科尔特斯1851年的著作，阐述了其作为“政治神学”先驱的理论贡献。多诺索认为现代政治斗争（天主教、自由主义、社会主义）本质上是神学冲突的延续，其核心分歧在于对人性、恶的起源及社会本质的不同神学预设。", "folder": "wechat/2026/donoso-cortes/", "wechatUrl": "https://mp.weixin.qq.com/s/HYNQxJo9Grci8pYe43lLJA", "pdf": "original.pdf"}
       ]
     };
 
@@ -1413,7 +1416,7 @@ function showArchive(){
       const folder=escapeText(p.folder),page=folder+(location.protocol==='file:'?'index.html':'');
       const original=p.wechatUrl?.startsWith('https://mp.weixin.qq.com/')?'<a class="external" href="'+escapeText(p.wechatUrl)+'" target="_blank" rel="noopener noreferrer">微信原文'+arrow+'</a>':'';
       const pdf=p.pdf?'<a class="download" href="'+folder+escapeText(p.pdf)+'" download="'+escapeText(p.title.replaceAll('|','｜'))+'.pdf">PDF 存档'+arrow+'</a>':'';
-      return '<div class="row"><div class="metadata"><time datetime="'+escapeText(p.date)+'">'+escapeText(p.date.replaceAll('-','.'))+'</time><span>'+escapeText(p.author)+'</span></div>'+
+      return '<div class="row"><div class="metadata"><time datetime="'+escapeText(p.date)+'">'+escapeText(p.date.replaceAll('-','.'))+'</time><span>'+escapeText(p.category)+'</span>'+(p.author?'<span>'+escapeText(p.author)+'</span>':'')+'</div>'+
         '<a href="'+page+'"><b>'+bookNames(p.title)+'</b></a><p>'+escapeText(p.summary)+'</p>'+
         '<div class="archive-links"><a href="'+page+'">本站阅读'+arrow+'</a>'+original+pdf+'</div></div>';
     }).join('')||'<p>暂无符合条件的文章。</p>';
