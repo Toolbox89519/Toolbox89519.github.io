@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人学习与写作自留地</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 匹配 Karl Gerth 的几何无衬线标题字体 (Montserrat + Noto Sans SC) 与斜体衬线体 (Lora + Noto Serif SC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: {
+              950: '#141619',
+              900: '#1c1e22',
+              800: '#272a30',
+              700: '#383c45',
+            },
+            stonebg: {
+              50: '#ffffff',
+              100: '#f8f8f7',
+              200: '#efefed',
+              300: '#e2e2df',
+            },
+            accent: {
+              500: '#8a6d4b',
+              600: '#6e563a',
+            },
+            ink: {
+              900: '#1c1e22',
+              700: '#42464f',
+              500: '#6e737d',
+            }
+          },
+          fontFamily: {
+            sans: ['"Montserrat"', '"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Lora"', '"Noto Serif SC"', 'Georgia', 'serif'],
+            latin: ['"Lora"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #1c1e22;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 严格复刻 karlgerth.com 的全屏沉浸式首屏背景（支持本地文件与在线高清原画双重回退） */
+    .hero-fullbleed {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #141619;
+      background-image:
+        url('wallhaven-ym2zmk_1920x1080.jpg'),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Peter_Paul_Rubens_-_The_Fall_of_Phaeton_%28National_Gallery_of_Art%29.jpg/1920px-Peter_Paul_Rubens_-_The_Fall_of_Phaeton_%28National_Gallery_of_Art%29.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    /* 复刻截图中柔和深灰暗角遮罩，保证白色居中文字清晰锐利且充分展现画作光影 */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at center,
+        rgba(15, 18, 24, 0.42) 0%,
+        rgba(15, 18, 24, 0.65) 100%
+      );
+    }
+
+    /* 顶部透明悬浮导航链接微动效 */
+    .hero-nav-link {
+      position: relative;
+      letter-spacing: 0.14em;
+      transition: opacity 0.2s ease;
+    }
+    .hero-nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 1px;
+      background-color: rgba(255, 255, 255, 0.85);
+      transition: width 0.25s ease;
+    }
+    .hero-nav-link:hover {
+      opacity: 0.85;
+    }
+    .hero-nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* 下方内容区极简卡片悬浮效果（呼应 Karl Gerth 下半屏网格美学） */
+    .grid-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e2df;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .grid-card:hover {
+      transform: translateY(-2px);
+      border-color: #1c1e22;
+      box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 阅读器弹窗正文排印 */
+    .reader-prose p {
+      margin-bottom: 1.35em;
+      line-height: 1.9;
+      text-align: justify;
+    }
+    .reader-prose blockquote {
+      border-left: 2.5px solid #1c1e22;
+      padding: 0.65rem 1rem;
+      margin: 1.5rem 0;
+      color: #42464f;
+      font-style: italic;
+      background-color: #f8f8f7;
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-charcoal-900 selection:text-white">
+
+  <!-- ==================== 1. 全屏沉浸式首屏 (100% 复刻 image_85be28.jpg 布局) ==================== -->
+  <section id="top" class="hero-fullbleed flex flex-col justify-between text-white">
+    <!-- 暗色氛围遮罩层 -->
+    <div class="hero-overlay"></div>
+
+    <!-- 顶部无底色透明悬浮导航栏 (去掉左上角名字，仅保留右上角导航) -->
+    <header class="relative z-20 w-full">
+      <div class="max-w-7xl mx-auto px-6 sm:px-12 h-20 sm:h-24 flex items-center justify-end">
+        <!-- 右上角：无背景边框的纯文字水平导航 -->
+        <nav class="hidden md:flex items-center space-x-8 lg:space-x-10 text-xs sm:text-[13px] font-medium text-white/95">
+          <a href="#translations" class="hero-nav-link">译作</a>
+          <a href="#essays" class="hero-nav-link">随笔</a>
+          <a href="#wechat-column" class="hero-nav-link">元知心史</a>
+          <a href="#english-profile" class="hero-nav-link font-latin tracking-widest uppercase">ENGLISH</a>
+          <a href="#about-contact" class="hero-nav-link">联系</a>
+        </nav>
+
+        <!-- 移动端折叠按钮 -->
+        <button id="mobile-menu-btn" aria-label="打开菜单" class="md:hidden p-2 text-white/90 hover:text-white focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 移动端下拉菜单 -->
+      <div id="mobile-menu" class="hidden md:hidden bg-charcoal-950/95 backdrop-blur-md border-t border-white/10 px-6 py-5 space-y-3.5 text-sm text-white/90">
+        <a href="#translations" class="block py-1 mobile-nav-item">译作（书籍与文章）</a>
+        <a href="#essays" class="block py-1 mobile-nav-item">随笔与札记</a>
+        <a href="#wechat-column" class="block py-1 mobile-nav-item">「元知心史」公众号转载</a>
+        <a href="#english-profile" class="block py-1 mobile-nav-item font-latin">English Profile</a>
+        <a href="#about-contact" class="block py-1 mobile-nav-item">兴趣主力与联系</a>
+      </div>
+    </header>
+
+    <!-- 首屏正中央视觉焦点（仅保留 welcome 与自留地标语） -->
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center my-auto py-12">
+      <!-- 1. 顶部斜体衬线问候语 -->
+      <p class="font-serif italic text-2xl sm:text-3xl md:text-4xl text-white/95 tracking-wider">
+        welcome
+      </p>
+
+      <!-- 2. 居中的白色短横线 -->
+      <div class="w-16 h-[1.5px] bg-white/90 mx-auto mt-4 mb-7 sm:mb-8"></div>
+
+      <!-- 3. 居中核心标语 -->
+      <h1 class="font-serif text-xl sm:text-2xl md:text-[28px] font-normal text-white/95 tracking-[0.14em] leading-relaxed drop-shadow-sm">
+        这是一片个人学习、写作的自留地
+      </h1>
+    </div>
+
+    <!-- 首屏底部居中斜体画作题注 -->
+    <div class="relative z-10 w-full pb-8 sm:pb-10 px-6 text-center">
+      <p class="font-serif italic text-xs sm:text-sm md:text-[15px] text-white/85 tracking-wide">
+        （彼得·保罗·鲁本斯《法厄同的陨落》，约 1604–1605 年 / Peter Paul Rubens, The Fall of Phaeton）
+      </p>
+
+      <!-- 向下平滑滚动提示箭头 -->
+      <a href="#translations" aria-label="向下浏览内容" class="inline-block mt-4 text-white/60 hover:text-white transition-colors">
+        <svg class="w-5 h-5 mx-auto animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 译作栏目（书籍与文章，无代表译作置顶横幅） ==================== -->
+  <section id="translations" class="py-20 sm:py-24 bg-white border-b border-stonebg-300">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10">
+      <!-- 居左或居中极简标题栏 -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between pb-6 mb-12 border-b border-stonebg-300 gap-4">
+        <div>
+          <p class="font-serif italic text-sm text-ink-500 mb-1">Translations · Books & Articles</p>
+          <h2 class="font-sans text-2xl sm:text-3xl font-bold text-ink-900 tracking-wide">
+            译作
+          </h2>
+        </div>
+
+        <!-- 体裁筛选按钮 -->
+        <div class="inline-flex rounded border border-stonebg-300 bg-stonebg-100 p-1 self-start md:self-auto" role="tablist">
+          <button type="button" data-filter="all" class="trans-tab px-4 py-1.5 rounded-sm text-xs sm:text-sm font-medium bg-charcoal-900 text-white transition-colors">
+            全部译作
+          </button>
+          <button type="button" data-filter="book" class="trans-tab px-4 py-1.5 rounded-sm text-xs sm:text-sm font-medium text-ink-700 hover:text-ink-900 transition-colors">
+            译著书籍
+          </button>
+          <button type="button" data-filter="article" class="trans-tab px-4 py-1.5 rounded-sm text-xs sm:text-sm font-medium text-ink-700 hover:text-ink-900 transition-colors">
+            译文文章
+          </button>
+        </div>
+      </div>
+
+      <!-- 动态渲染容器 -->
+      <div id="translations-container" class="space-y-14"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 随笔栏目 (Essays & Notes) ==================== -->
+  <section id="essays" class="py-20 sm:py-24 bg-stonebg-100 border-b border-stonebg-300">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10">
+      <div class="pb-6 mb-10 border-b border-stonebg-300 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p class="font-serif italic text-sm text-ink-500 mb-1">Essays & Reading Notes</p>
+          <h2 class="font-sans text-2xl sm:text-3xl font-bold text-ink-900 tracking-wide">
+            随笔
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-ink-500">读书札记、概念考辨与文本细读</p>
+      </div>
+
+      <div id="essays-container" class="divide-y divide-stonebg-300 bg-white border border-stonebg-300 px-6 sm:px-8"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 「元知心史」公众号文章转载栏目 ==================== -->
+  <section id="wechat-column" class="py-20 sm:py-24 bg-white border-b border-stonebg-300">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between pb-6 mb-12 border-b border-stonebg-300 gap-4">
+        <div>
+          <p class="font-serif italic text-sm text-ink-500 mb-1">WeChat Column Archive</p>
+          <h2 class="font-sans text-2xl sm:text-3xl font-bold text-ink-900 tracking-wide">
+            「元知心史」公众号文章转载
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-ink-500">
+          微信公众号：<span class="font-semibold text-ink-900">元知心史</span>
+        </p>
+      </div>
+
+      <div id="wechat-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 英文简介专栏 (English Profile) ==================== -->
+  <section id="english-profile" class="py-20 sm:py-24 bg-stonebg-100 border-b border-stonebg-300">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10">
+      <div class="pb-6 mb-10 border-b border-stonebg-300 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p class="font-serif italic text-sm text-ink-500 mb-1">Overview & Research Interests</p>
+          <h2 class="font-latin text-2xl sm:text-3xl font-bold text-ink-900 tracking-wide">
+            English Profile
+          </h2>
+        </div>
+        <p class="font-serif italic text-xs sm:text-sm text-ink-500">Translations, Essays & Intellectual History</p>
+      </div>
+
+      <div class="bg-white border border-stonebg-300 p-7 sm:p-10 space-y-6 font-serif text-ink-900">
+        <p class="text-base sm:text-lg leading-relaxed">
+          Welcome to my personal space for study, translation, and writing. This site serves as a systematic archive of full-length book translations, thematic article translations, reading notes, and essays originally published on the WeChat column <em>“Yuanzhi Xinshi”</em> (元知心史).
+        </p>
+        <div class="pt-4 border-t border-stonebg-200">
+          <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ink-500 mb-3">
+            Primary Areas of Interest
+          </h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm sm:text-[15px] text-ink-700">
+            <li>• Political Philosophy & History of Political Thought</li>
+            <li>• History of Christianity, Religious Thought & Church History</li>
+            <li>• History of the Cultural Revolution</li>
+            <li>• Religious Studies & Political Science</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. 页脚与通联 (按要求替换简介文字) ==================== -->
+  <footer id="about-contact" class="bg-charcoal-900 text-stonebg-200 py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- 左侧兴趣主力与网站说明 -->
+        <div class="md:col-span-6 space-y-4">
+          <p class="text-sm sm:text-[15px] text-white/90 font-medium leading-relaxed">
+            兴趣主力：政治哲学&amp;政治思想史；基督宗教史&amp;宗教思想史&amp;教会史；文革史；宗教学；政治学等
+          </p>
+          <p class="text-sm text-white/75 leading-relaxed">
+            本网站用于系统归档个人译著书稿、专题译文、读书随笔及公众号文章。
+          </p>
+        </div>
+
+        <!-- 中间快速锚点 -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs tracking-[0.18em] uppercase text-white/50 font-semibold">目录</h4>
+          <ul class="space-y-2 text-sm text-white/80">
+            <li><a href="#top" class="hover:text-white transition-colors">返回顶部</a></li>
+            <li><a href="#translations" class="hover:text-white transition-colors">译作（书籍 / 文章）</a></li>
+            <li><a href="#essays" class="hover:text-white transition-colors">随笔与札记</a></li>
+            <li><a href="#wechat-column" class="hover:text-white transition-colors">「元知心史」转载</a></li>
+            <li><a href="#english-profile" class="hover:text-white transition-colors font-latin">English Profile</a></li>
+          </ul>
+        </div>
+
+        <!-- 右侧通联 -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs tracking-[0.18em] uppercase text-white/50 font-semibold">联系</h4>
+          <p class="text-sm text-white/75">学术交流与译稿联系：</p>
+          <div class="space-y-2">
+            <code id="email-text" class="block text-xs text-white/90 bg-charcoal-950 px-3 py-2 border border-white/10">
+              hongbin.scholar@example.com
+            </code>
+            <button onclick="copyEmail()" class="px-3.5 py-1.5 bg-white text-charcoal-900 hover:bg-stonebg-200 text-xs font-medium transition-colors">
+              复制邮箱
+            </button>
+          </div>
+          <p id="copy-feedback" class="text-xs text-white/80 hidden">✓ 邮箱已复制</p>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/45 gap-2">
+        <p>© <span id="current-year"></span> Personal Archive. All Rights Reserved.</p>
+        <p class="font-serif italic">Cover Artwork: Peter Paul Rubens, The Fall of Phaeton (c. 1604/1605)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 7. 站内文章/译作详情阅读器弹窗 ==================== -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-charcoal-950/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <div class="bg-white border border-stonebg-300 w-full max-w-3xl max-h-[85vh] flex flex-col shadow-2xl">
+      <!-- 弹窗顶部栏 -->
+      <div class="px-6 sm:px-8 py-4 border-b border-stonebg-200 flex items-center justify-between bg-stonebg-100">
+        <span id="modal-category" class="text-xs font-semibold tracking-wider text-ink-500 uppercase">分类</span>
+        <button onclick="closeReaderModal()" aria-label="关闭阅读器" class="p-1.5 text-ink-500 hover:text-ink-900 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <!-- 弹窗正文滚动区 -->
+      <div class="p-6 sm:p-10 overflow-y-auto space-y-5">
+        <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink-900 leading-snug"></h3>
+        <div id="modal-meta" class="flex flex-wrap items-center gap-2 text-xs text-ink-500 pb-4 border-b border-stonebg-200"></div>
+        <div id="modal-body" class="reader-prose font-serif text-[15px] sm:text-base text-ink-900"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. 数据配置与交互脚本 ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 【文章与译作管理中心：SITE_DATA】
+     * 日后您只需在下方对应数组中添加/修改对象即可自动更新页面内容：
+     * - SITE_DATA.translations : 译作（type: 'book' 为书籍，type: 'article' 为文章）
+     * - SITE_DATA.essays       : 随笔与札记
+     * - SITE_DATA.wechatArticles : 「元知心史」公众号文章转载
+     * =========================================================================
+     */
+    const SITE_DATA = {
+      translations: [
+        {
+          id: 'book-gongyang',
+          type: 'book',
+          title: '《〈公羊传〉：〈春秋〉的阐释与经典化》',
+          originalTitle: 'Joachim Gentz, Das Gongyang zhuan: Auslegung und Kanonisierung der Frühlings- und Herbstannalen (Chunqiu)',
+          author: '[德] 约阿希姆·根茨（Joachim Gentz） 著',
+          status: '译著书籍 · 全书译稿编校完成',
+          year: '2025',
+          summary: '系统考察汉代《公羊传》如何通过独特的微言大义解经传统，将《春秋》提升为兼具政治哲学与历史神学意涵的儒家核心经典。',
+          content: `
+            <p><strong>【译作提要】</strong></p>
+            <p>约阿希姆·根茨（Joachim Gentz）的《〈公羊传〉：〈春秋〉的阐释与经典化》是西方汉学界研究汉代今文经学与早期中国解经传统的代表性专著。全书从文本结构、口传传统与注疏体系切入，深入剖析了《公羊传》在汉代经典化进程中的关键作用。</p>
+            <blockquote>“《公羊传》不仅是一部历史注疏，更是一套在危机时刻重新确立政治与宇宙秩序的阐释学装置。”</blockquote>
+            <p>（注：此处可随时粘贴您的译序或试读章节。）</p>
+          `
+        },
+        {
+          id: 'book-moscow1979',
+          type: 'book',
+          title: '《1979年的莫斯科》',
+          originalTitle: 'Erik von Kuehnelt-Leddihn, Moscow 1979',
+          author: '[奥] 埃里克·冯·库内尔特-莱丁（Erik von Kuehnelt-Leddihn） 著',
+          status: '译著书籍 · 全书译稿编校完成',
+          year: '2025',
+          summary: '奥地利天主教保守主义思想家库内尔特-莱丁的政治哲学与历史寓言小说，在冷战格局与现代意识形态冲突的张力中审视二十世纪灵魂秩序。',
+          content: `
+            <p><strong>【译作提要】</strong></p>
+            <p>埃里克·冯·库内尔特-莱丁（1909–1999）以其横跨欧洲多语种的博学与对自由、传统和现代极权主义的深刻剖析闻名。《1979年的莫斯科》融合了历史预言、政治神学辩难与冷战地缘观察。</p>
+          `
+        },
+        {
+          id: 'book-cambridge-christianity',
+          type: 'book',
+          title: '《剑桥基督教史（第五卷）》',
+          originalTitle: 'The Cambridge History of Christianity, Volume 5',
+          author: '剑桥大学出版社 · 专题史卷',
+          status: '译著书籍 · 全书译稿编校完成',
+          year: '2025',
+          summary: '涵盖近世早期基督教世界在宗教改革、海外传教、启蒙运动与现代国家兴起多重浪潮下的制度演变与思想重构。',
+          content: `
+            <p><strong>【译作提要】</strong></p>
+            <p>本卷汇集多位国际宗教史与近代早期欧洲史学者之研究，对神学争端、教会体制、民众虔敬生活以及跨文化接触进行了全景式梳理。</p>
+          `
+        },
+        {
+          id: 'book-chadwick',
+          type: 'book',
+          title: '《简明基督教会史》',
+          originalTitle: 'Owen Chadwick, A History of the Church',
+          author: '[英] 欧文·查德威克（Owen Chadwick） 著',
+          status: '译著书籍 · 译校进行中',
+          year: '2026',
+          summary: '剑桥大学钦定近代史讲座教授欧文·查德威克的经典通史之作，勾勒从使徒时代至现代处境下的基督教会历史脉络。',
+          content: `
+            <p><strong>【译作提要】</strong></p>
+            <p>欧文·查德威克以洗练优雅的史笔把握复杂神学争端与制度变迁背后的人性维度，是入门与重温教会史的经典读本。</p>
+          `
+        },
+        {
+          id: 'art-voegelin-82',
+          type: 'article',
+          title: '《八十二岁自述》',
+          originalTitle: 'Eric Voegelin, "Autobiographical Statement at Age Eighty-Two"',
+          author: '[德/美] 埃里克·沃格林（Eric Voegelin） 著',
+          status: '译文文章 · 思想史文献',
+          year: '2025',
+          summary: '沃格林晚年对其一生的学术探索、流亡经历以及《秩序与历史》核心问题意识的凝练回顾与哲学反思。',
+          content: `
+            <p><strong>【译文导读】</strong></p>
+            <p>在《八十二岁自述》中，沃格林清晰地追溯了自己如何从早年维也纳法学与社会学训练出发，逐步突破新康德主义与实证主义方法论的局限，走向以人类意识经验史为核心的政治哲学研究。</p>
+            <blockquote>“并非历史决定了意识，而是意识向超越之基的敞开构成了历史得以可能的场域。”</blockquote>
+          `
+        },
+        {
+          id: 'art-voegelin-reflections',
+          type: 'article',
+          title: '《自传性反思》（选译）',
+          originalTitle: 'Eric Voegelin, Autobiographical Reflections (Selected Chapters)',
+          author: '[德/美] 埃里克·沃格林（Eric Voegelin） 著',
+          status: '译文文章 · 访谈与思想史',
+          year: '2025',
+          summary: '围绕二十世纪欧洲政治危机、纳粹意识形态兴起以及古典政治哲学复兴等关键议题的深度口述与理论阐发。',
+          content: `
+            <p><strong>【译文导读】</strong></p>
+            <p>《自传性反思》记录了沃格林对二十世纪思想史诸多关键节点的第一手观察，展现了他在面对极权主义意识形态时如何通过重访柏拉图、亚里士多德与奥古斯丁来重建政治科学的根基。</p>
+          `
+        }
+      ],
+
+      essays: [
+        {
+          id: 'essay-phaeton',
+          title: '从鲁本斯《法厄同的陨落》谈古典秩序观中的“僭越”与“尺度”',
+          date: '2026-02-18',
+          tag: '艺术史与政治哲学',
+          summary: '巴洛克光影撕裂天幕的一瞬，不仅是奥维德《变形记》神话的戏剧性再现，更隐喻着缺乏节制与智慧的意志在驾驭宇宙战车时的必然倾覆。',
+          content: `
+            <p>彼得·保罗·鲁本斯绘制于1604至1605年间的《法厄同的陨落》（The Fall of Phaeton），以惊人的斜向构图捕捉了天地秩序骤然崩解的瞬间。太阳神赫利俄斯的战车在失控的骏马牵引下倾覆，时序女神（Horae）惊惶四散，炽烈的雷霆自云端劈落。</p>
+            <p>在古典政治哲学的视野中，法厄同的悲剧从来不是单纯的命运偶发，而是“欲望越出理性尺度”（Hybris）的必然结局。当有限的个体试图执掌超越其德性与智识边界的权柄时，灾难便不仅降临于僭越者自身，更会波及整个世界秩序。</p>
+          `
+        },
+        {
+          id: 'essay-gongyang-notes',
+          title: '经学阐释与历史神学：《公羊传》翻译过程中的若干方法论札记',
+          date: '2025-11-09',
+          tag: '译事随想',
+          summary: '当德国汉学家的诠释学框架遭遇汉代今文经学的微言大义，译者如何在现代汉语中妥善安放两套截然不同的学术概念体系？',
+          content: `
+            <p>翻译西方汉学著作，尤其是涉及经学史与解经学的专著，往往需要经历一次“双重回译”的智识考验：既要准确传达德语或英语学界分析性的阐释学概念，又要避免将原本鲜活的汉代经学语境彻底扁平化为现代社会科学术语。</p>
+            <p>在翻译根茨《〈公羊传〉》的过程中，最令人着迷之处在于看到“例”与“变例”之间精密的文本张力——这种在秩序与例外之间寻找意义的努力，实际上与西方政治神学传统形成了跨越文明的遥相呼应。</p>
+          `
+        },
+        {
+          id: 'essay-russia-soil',
+          title: '重访十九世纪俄国思想史中的“土地”与“精神共同体”想象',
+          date: '2025-06-22',
+          tag: '思想史札记',
+          summary: '从斯拉夫派到陀思妥耶夫斯基，十九世纪俄国知识分子如何将广袤的地理空间转化为承载救赎希望的精神母体。',
+          content: `
+            <p>在十九世纪俄国思想史的脉络里，“土地”（Почва）从来不只是一个经济学或自然地理学意义上的要素，它更是一种对抗西欧抽象理性主义与原子化个人主义的精神象征。</p>
+          `
+        }
+      ],
+
+      wechatArticles: [
+        {
+          id: 'wc-manifesto',
+          title: '【元知心史】何谓“元知”与“心史”？——发刊词与阅读路线图',
+          date: '2025-09-01',
+          category: '发刊词 · 专栏缘起',
+          summary: '回溯知识的原初经验，梳理心灵在历史长河中的觉醒轨迹。「元知心史」致力于经典精读、外文学术译介与跨文明思想史对话。',
+          wechatUrl: '#',
+          content: `
+            <p><strong>原载于微信公众号「元知心史」</strong></p>
+            <p>创立「元知心史」的初衷，源于对当下碎片化信息阅读的一种自觉抽离。所谓“元知”，是指追问人类在面对宇宙、城邦与自身灵魂时的原初经验（Archē）；所谓“心史”，则是借用南宋遗民郑所南的旧题，意在表明真正的历史并非冷冰冰的编年大事记，而是人类精神秩序在时间中不断自我辨认、失落与重建的历程。</p>
+            <p>在这个专栏中，我将持续分享政治哲学、宗教史与古典学领域的读书札记、全书译稿选刊以及专题长文。</p>
+          `
+        },
+        {
+          id: 'wc-voegelin',
+          title: '【译稿选刊】沃格林论“经验的分化”与现代政治意识的危机',
+          date: '2025-10-15',
+          category: '经典译介',
+          summary: '精选埃里克·沃格林意识哲学短论译文，解析为何现代意识形态本质上是一种封闭现实、拒绝超越向度的“第二现实”建构。',
+          wechatUrl: '#',
+          content: `
+            <p><strong>原载于微信公众号「元知心史」</strong></p>
+            <p>二十世纪最深邃的政治哲学家之一埃里克·沃格林曾指出，现代政治危机的根源，在于人类试图将本属于超越领域的完满性强行拉入世俗历史之内实现。当这种冲动转化为系统性的意识形态教条时，人与真实存在之间的张力便被强行抹平。</p>
+          `
+        },
+        {
+          id: 'wc-gongyang',
+          title: '【经典细读】从《春秋》到《公羊传》：汉代经学如何塑造历史解释权',
+          date: '2025-12-03',
+          category: '经学与思想史',
+          summary: '结合约阿希姆·根茨《〈公羊传〉》译稿核心章节，探讨早期中国经典化进程中“文本”与“师说”的互动机制。',
+          wechatUrl: '#',
+          content: `
+            <p><strong>原载于微信公众号「元知心史」</strong></p>
+            <p>为什么一部字数不足两万、文辞极为简奥的《春秋》，能够在汉代一跃成为定夺政治合法性的最高经典？答案很大程度上隐藏在《公羊传》的问答体例之中。</p>
+          `
+        },
+        {
+          id: 'wc-placeholder',
+          title: '【后续推文归档位】您可将「元知心史」的新文章贴入此处',
+          date: '2026-03-01',
+          category: '公众号文章转载',
+          summary: '日后您把新的公众号推文发给我，或直接在代码底部的 SITE_DATA.wechatArticles 中添加条目，即可在此处自动生成卡片并支持站内阅读。',
+          wechatUrl: '#',
+          content: `
+            <p><strong>【文章转载说明】</strong></p>
+            <p>本栏目专门用于归档和转载微信公众号「元知心史」的文章。支持展示文章标题、发布日期、摘要导读、站内全文阅读以及跳转微信原文链接。</p>
+          `
+        }
+      ]
+    };
+
+    // 渲染译作栏目（书籍 + 文章）
+    function renderTranslations(filter = 'all') {
+      const container = document.getElementById('translations-container');
+      const books = SITE_DATA.translations.filter(item => item.type === 'book');
+      const articles = SITE_DATA.translations.filter(item => item.type === 'article');
+
+      let html = '';
+
+      if (filter === 'all' || filter === 'book') {
+        html += `
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <h3 class="text-lg font-bold text-ink-900 tracking-wide">译著书籍（Books）</h3>
+              <span class="text-xs text-ink-500 font-serif italic">${books.length} titles</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${books.map(book => `
+                <article class="grid-card p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between text-xs text-ink-500 mb-3">
+                      <span>${book.status}</span>
+                      <span class="font-serif italic">${book.year}</span>
+                    </div>
+                    <h4 class="font-serif text-xl font-bold text-ink-900 leading-snug mb-1.5">
+                      ${book.title}
+                    </h4>
+                    <p class="font-serif italic text-xs text-ink-500 mb-3 leading-relaxed">
+                      ${book.originalTitle}
+                    </p>
+                    <p class="text-xs font-medium text-ink-700 mb-3">
+                      ${book.author}
+                    </p>
+                    <p class="text-sm text-ink-700 leading-relaxed">
+                      ${book.summary}
+                    </p>
+                  </div>
+                  <div class="mt-6 pt-4 border-t border-stonebg-200">
+                    <button onclick="openReaderModal('translation', '${book.id}')" class="text-xs font-semibold text-ink-900 hover:text-accent-500 tracking-wider uppercase inline-flex items-center gap-1.5 transition-colors">
+                      <span>查阅提要</span>
+                      <span>→</span>
+                    </button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (filter === 'all' || filter === 'article') {
+        html += `
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <h3 class="text-lg font-bold text-ink-900 tracking-wide">译文文章（Articles）</h3>
+              <span class="text-xs text-ink-500 font-serif italic">${articles.length} essays</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${articles.map(art => `
+                <article class="grid-card p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between text-xs text-ink-500 mb-3">
+                      <span>${art.status}</span>
+                      <span class="font-serif italic">${art.year}</span>
+                    </div>
+                    <h4 class="font-serif text-xl font-bold text-ink-900 leading-snug mb-1.5">
+                      ${art.title}
+                    </h4>
+                    <p class="font-serif italic text-xs text-ink-500 mb-3 leading-relaxed">
+                      ${art.originalTitle}
+                    </p>
+                    <p class="text-xs font-medium text-ink-700 mb-3">
+                      ${art.author}
+                    </p>
+                    <p class="text-sm text-ink-700 leading-relaxed">
+                      ${art.summary}
+                    </p>
+                  </div>
+                  <div class="mt-6 pt-4 border-t border-stonebg-200">
+                    <button onclick="openReaderModal('translation', '${art.id}')" class="text-xs font-semibold text-ink-900 hover:text-accent-500 tracking-wider uppercase inline-flex items-center gap-1.5 transition-colors">
+                      <span>阅读译文选段</span>
+                      <span>→</span>
+                    </button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // 渲染随笔栏目
+    function renderEssays() {
+      const container = document.getElementById('essays-container');
+      container.innerHTML = SITE_DATA.essays.map(essay => `
+        <article class="py-7 flex flex-col md:flex-row md:items-baseline justify-between gap-4 group">
+          <div class="md:w-40 shrink-0 flex md:flex-col items-center md:items-start gap-2 text-xs text-ink-500">
+            <time class="font-serif italic text-sm text-ink-700">${essay.date}</time>
+            <span>${essay.tag}</span>
+          </div>
+          <div class="flex-1 space-y-2">
+            <h3 class="font-serif text-xl font-bold text-ink-900 group-hover:text-accent-500 transition-colors cursor-pointer" onclick="openReaderModal('essay', '${essay.id}')">
+              ${essay.title}
+            </h3>
+            <p class="text-sm text-ink-700 leading-relaxed">
+              ${essay.summary}
+            </p>
+          </div>
+          <div class="shrink-0">
+            <button onclick="openReaderModal('essay', '${essay.id}')" class="text-xs font-semibold text-ink-900 hover:text-accent-500 tracking-wider inline-flex items-center gap-1 transition-colors">
+              <span>阅读全文</span>
+              <span>→</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 渲染「元知心史」公众号文章转载栏目
+    function renderWechatArticles() {
+      const container = document.getElementById('wechat-container');
+      container.innerHTML = SITE_DATA.wechatArticles.map(post => `
+        <article class="grid-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs text-ink-500 mb-3">
+              <span>${post.category}</span>
+              <time class="font-serif italic">${post.date}</time>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink-900 leading-snug mb-3 hover:text-accent-500 transition-colors cursor-pointer" onclick="openReaderModal('wechat', '${post.id}')">
+              ${post.title}
+            </h3>
+            <p class="text-sm text-ink-700 leading-relaxed">
+              ${post.summary}
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stonebg-200 flex items-center justify-between">
+            <button onclick="openReaderModal('wechat', '${post.id}')" class="text-xs font-semibold text-ink-900 hover:text-accent-500 tracking-wider inline-flex items-center gap-1 transition-colors">
+              <span>站内阅读</span>
+              <span>→</span>
+            </button>
+            ${post.wechatUrl && post.wechatUrl !== '#' ? `
+              <a href="${post.wechatUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-ink-500 hover:text-ink-900 underline underline-offset-4">
+                微信原文 ↗
+              </a>
+            ` : `
+              <span class="text-xs text-ink-500">元知心史</span>
+            `}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 站内阅读器弹窗
+    function openReaderModal(category, id) {
+      let item = null;
+      let categoryLabel = '';
+      let metaHtml = '';
+
+      if (category === 'translation') {
+        item = SITE_DATA.translations.find(x => x.id === id);
+        categoryLabel = item.type === 'book' ? '译作 · 译著书籍' : '译作 · 译文文章';
+        metaHtml = `<span>${item.author}</span><span>·</span><span class="font-serif italic">${item.originalTitle}</span>`;
+      } else if (category === 'essay') {
+        item = SITE_DATA.essays.find(x => x.id === id);
+        categoryLabel = `随笔 · ${item.tag}`;
+        metaHtml = `<span>作者：鸿宾</span><span>·</span><span>${item.date}</span>`;
+      } else if (category === 'wechat') {
+        item = SITE_DATA.wechatArticles.find(x => x.id === id);
+        categoryLabel = `「元知心史」公众号转载 · ${item.category}`;
+        metaHtml = `<span>来源：微信公众号「元知心史」</span><span>·</span><span>${item.date}</span>`;
+      }
+
+      if (!item) return;
+
+      document.getElementById('modal-category').textContent = categoryLabel;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-meta').innerHTML = metaHtml;
+      document.getElementById('modal-body').innerHTML = item.content;
+
+      document.getElementById('reader-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReaderModal() {
+      document.getElementById('reader-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function copyEmail() {
+      const email = document.getElementById('email-text').textContent.trim();
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const feedback = document.getElementById('copy-feedback');
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 3000);
+      } catch (err) {
+        console.error(err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      renderTranslations('all');
+      renderEssays();
+      renderWechatArticles();
+
+      const tabs = document.querySelectorAll('.trans-tab');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.classList.remove('bg-charcoal-900', 'text-white');
+            t.classList.add('text-ink-700');
+          });
+          tab.classList.add('bg-charcoal-900', 'text-white');
+          tab.classList.remove('text-ink-700');
+          renderTranslations(tab.getAttribute('data-filter'));
+        });
+      });
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-item').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeReaderModal();
+      });
+      document.getElementById('reader-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'reader-modal') closeReaderModal();
+      });
+    });
+  </script>
+</body>
+</html>
