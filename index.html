@@ -265,6 +265,76 @@ footer a:hover,.art-link:hover{color:var(--gold)}
   .imprint svg{width:26px;height:26px}
   .art-link{grid-area:2/1/3/-1;justify-self:start;font-size:14px;text-wrap:balance}
 }
+/* 随笔阅读页 */
+#essays .row .arrow{display:block;flex-shrink:0}
+#essays .essay-link .metadata{line-height:1.85;letter-spacing:.02em}
+.read-nav,.read-nav>a,#outline summary,.reading-end{display:flex;align-items:center;gap:9px}
+.read-nav{gap:clamp(18px,3vw,50px);font-size:15px;letter-spacing:.08em}
+.read-nav svg{width:19px;height:19px}
+#outline{position:relative;border:0;margin:0;font-size:inherit}
+#outline summary{list-style:none;padding:12px 0;color:inherit;font-weight:400}
+#outline summary::-webkit-details-marker{display:none}
+#outline>div{position:absolute;top:calc(100% + 12px);right:0;width:min(400px,90vw);background:var(--paper);padding:15px 22px;box-shadow:0 8px 25px #271b111a;border:1px solid var(--line);max-height:70dvh;overflow:auto}
+#outline a{display:block;letter-spacing:0;padding:11px 0}
+#outline a:last-child{border:0}
+#reading-progress{position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--wine);transform-origin:left;transform:scaleX(0)}
+.reading{width:min(1180px,88%);padding-top:68px}
+.essay-title{text-align:center;padding:62px 0 38px}
+.kicker{color:var(--wine);display:flex;align-items:center;justify-content:center;gap:14px;letter-spacing:.15em;font-size:15px}
+.kicker:before,.kicker:after{content:"";width:40px;height:1px;background:#b4937a}
+.kicker em{font:italic 18px var(--roman);letter-spacing:.01em}
+.essay-title h1{font-size:clamp(34px,3.6vw,54px);font-weight:550;letter-spacing:.085em;line-height:1.45;margin:24px auto 0;text-wrap:balance}
+.essay-title h1 span{display:block;font-size:.55em;letter-spacing:.04em;margin-top:10px}
+.essay-meta{font-size:15px;color:var(--mute);margin-top:20px}
+.reading-layout{display:grid;grid-template-columns:190px minmax(0,760px) 190px;gap:20px;justify-content:center}
+.reading aside{grid-column:1;grid-row:1;align-self:start;position:sticky;top:105px;margin-top:220px;max-height:calc(100dvh - 132px);overflow:auto;font-size:14px}
+.reading aside p{font-size:16px;letter-spacing:.15em;margin:0 0 15px 12px}
+.reading aside a{display:block;color:var(--mute);padding:7px 0 7px 12px;border-left:1px solid var(--line);line-height:1.55}
+.reading aside a[aria-current]{color:var(--wine);border-color:currentColor;font-weight:600}
+.reading a:hover,.read-nav a:hover,#outline summary:hover{color:var(--wine)}
+.essay-body{grid-column:2;grid-row:1;padding:0;font-size:19px;line-height:2.05;min-width:0;overflow-wrap:anywhere}
+.essay-body .verse{text-align:center;font-size:17px;letter-spacing:.05em;color:#655643;padding:25px 0;margin:0;border:solid var(--line);border-width:1px 0}
+.verse span{display:inline-block}
+.verse cite{display:block;margin-top:9px;font-size:.9em;font-style:normal}
+.essay-body h2,.essay-body h3,.essay-body li,.essay-body sup{scroll-margin-top:32px}
+.essay-body h2{margin:46px 0 20px;font-size:clamp(23px,1.95vw,29px);letter-spacing:.02em;line-height:1.55}
+.essay-body h3{font-size:1.12em;font-weight:550;margin:30px 0 12px;text-wrap:pretty}
+.essay-body>p{text-align:justify;text-indent:2em}
+.essay-body>p+p{margin-top:.85em}
+.essay-body u{text-decoration-color:#917860;text-underline-offset:5px}
+.essay-body a{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+.essay-body sup{line-height:0;font:600 .76em/0 var(--roman)}
+.essay-body sup a{padding:4px;text-decoration:none}
+.essay-body :is(sup,li):target{background:#eee0c6}
+.essay-body ol{padding-left:1.8em;line-height:1.85;font-size:.88em;margin:0}
+.essay-body li{margin-bottom:.8em;padding-left:.3em}
+.essay-body li::marker{color:var(--wine);font-family:var(--roman)}
+.essay-body #notes,.essay-body #bibliography{border-top:1px solid var(--line);padding-top:30px}
+.reading-end{margin:56px auto 0;border-top:1px solid var(--line);padding:27px 0 60px;justify-content:space-between;color:var(--wine);max-width:760px;font-size:15px}
+.short-essay .essay-title{max-width:800px;margin:auto}
+.short-essay h1{font-size:clamp(26px,2.55vw,38px);letter-spacing:.04em}
+@media(min-width:1250px){#outline{display:none}}
+@media(max-width:1249px){
+  .reading-layout{display:block;max-width:760px;margin:auto}
+  .reading aside{display:none}
+}
+@media(max-width:740px){
+  .read-nav{font-size:14px;letter-spacing:0;gap:18px}
+  #outline summary,.read-nav>a{gap:5px}
+  #outline>div{position:fixed;top:68px;right:5vw;width:90vw}
+  .essay-title{padding:36px 0 25px}
+  .essay-title h1{font-size:clamp(28px,8.4vw,38px);letter-spacing:.04em;margin-top:16px}
+  .essay-title h1 span{font-size:clamp(15px,4.45vw,20px);letter-spacing:0}
+  .essay-body{font-size:17px;line-height:1.98}
+  .essay-body .verse{font-size:clamp(14px,4.1vw,17px);letter-spacing:0;padding:18px 0}
+  .essay-body h2{font-size:22px;margin:32px 0 17px}
+  .essay-body h3{font-size:19px}
+  .reading-bar .brand{gap:7px}
+  .reading-bar .brand .sun{width:30px}
+  .reading-bar .brand span{font-size:17px;letter-spacing:.1em}
+}
+@media(max-width:360px){.reading-bar .brand .sun{display:none}}
+
 </style>
 </head>
 <body>
@@ -374,8 +444,133 @@ footer a:hover,.art-link:hover{color:var(--gold)}
 <dialog id="picture" aria-label="封面画作">
 <div class="dbar">彼得·保罗·鲁本斯《法厄同的陨落》，约 1604–1605 年<button class="close" aria-label="关闭画作"><svg><use href="#x"/></svg></button></div>
 <img alt="鲁本斯《法厄同的陨落》">
-<a class="readmore" href="#essay-phaeton">读随笔 · 画中的僭越与尺度<svg><use href="#arrow"/></svg></a>
+<a class="readmore" href="?essay=phaeton">读随笔 · 画中的僭越与尺度<svg><use href="#arrow"/></svg></a>
 </dialog>
+<template id="essay-page">
+<header class="solid reading-bar">
+<a class="brand" href="?#top" aria-label="元知心史，返回首页"><svg class="sun" aria-hidden="true"><use href="#sun"/></svg><span>元知心史</span></a>
+<div class="read-nav">
+<details id="outline">
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h3m3 0h12M3 12h3m3 0h12M3 19h3m3 0h12"/></svg>目录</summary>
+<div></div>
+</details>
+<a href="?#essays"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#arrow"/></svg>返回随笔</a>
+</div>
+<div id="reading-progress" aria-hidden="true"></div>
+</header>
+<main class="reading" id="start">
+<div class="essay-title">
+<p class="kicker">随笔 <em lang="en">Essays &amp; Notes</em></p>
+<h1></h1>
+<p class="essay-meta"></p>
+</div>
+<div class="reading-layout">
+<aside aria-label="文章目录"><p>文章目录</p><div></div></aside>
+<article class="essay-body"></article>
+</div>
+<div class="reading-end"><a href="?#essays">←　返回随笔</a><a href="#start">回到篇首　↑</a></div>
+</main>
+</template>
+
+<template id="identity-text">
+<blockquote class="verse">
+<p><span>每愁飞鸟灭云端，石磴行来倦百盘。</span><span>钟阜云开分晚照，吴江枫落入新寒。</span></p>
+<p><span>名山谁信身堪隐，世事终怜劫未阑。</span><span>直恐哦诗增客感，松风还为卷波澜。</span></p>
+<cite>——郑孝胥《登摄山最高峰》</cite></blockquote>
+<h2 id="part-1">一、引言：帽子何以戴到人头上</h2>
+<p>后毛泽东时代的艺术作品为贴近决议的历史叙事，不乏对文革的揶揄与辛辣的砭刺。如老艺术家常宝华、常贵田的相声《帽子工厂》里有这么一段：江青这位“老妖婆”开设了“帽子工厂”，极尽制造身份之能事：大号的有“叛徒、特务、大军阀、反党分子、野心家、走资派”、投降派、修正主义、大恶霸”；中号帽子诸如“黑线人物、不革命、黑秀才、黑手、黑帮凶、经验主义、民主派、变色龙”；小号帽子则有如下几种：‌“绊脚石、墙头草、老好人、小修苗、造谣公司、传话筒、逆流、邪风、小爬虫。另有“跟随毛主席南征北战几十年，继承和发扬了革命传统的老干部”被说成是“党内走资派、民主革命派”，新干部则有“新兴的资产阶级分子”的美名。不是领导的被识别成“混入群众里的坏人”，没调查研究倒成了“攻击领导”；顶一句嘴旋即被定性为“谩骂首长”。沉默为“暗中盘算”，闭眼是“怀恨在心”……总之落不得好，最终还是将你归责为一个十足的“资产阶级野心家”！戏谑归戏谑，艺术效果当然反映了现实——文革的“身份制”也不外于此，并在上述相声中体现的淋漓尽致。</p>
+<p>度尽劫波的老一辈中国人，对于“身份制”这一概念可能有些陌生，但他们绝对不会否认政治标签的存在。尤其在文革中，这片土地上的每个人几乎都被纳入一套复杂而严密的身份体系。阶级成分、家庭出身、户籍、单位、政治面貌、组织归属以及运动中不断生产的政治标签，共同构成了个人被认识、评价和安置的基本依据。而这些分类并不肇始于1966年，也不会在文革结束时自动地消失：它们的形成、运作和后果，构成了理解文革社会的一个基本维度。</p>
+<p>本文的问题意识部分受到堀敏一《中国古代的身份制：良与贱》的启发，但两者所称身份制并不存在制度上的直接延续关系。古代身份制以中古国家法律确认的良贱身份和人身隶属为核心，强调先赋、世袭与等级秩序；新中国作为现代政权，其身份体系则表现为阶级成分、户籍、单位、档案和政治标签等因素的合同，固定中亦有变动。两者的可比之处，在于国家治理均借助身份分类定位社会成员，但分类原则以及决定因素存在巨大且本质的差异。</p>
+<h2 id="part-2">二、身份何处寻：既有研究综述与问题所在</h2>
+<p>有关文革身份问题的研究并不少见，只是长期分散在不同议题之下。早期研究主要关注文革的政治过程、群众组织和派系冲突，马若德（Roderick MacFarquhar）、沈迈克（Michael Schoenhals）、魏昂德（Andrew G. Walder）以及国内有关红卫兵运动的研究，已经充分展示了阶级出身、干部家庭背景和组织归属在政治动员中的作用。此后，社会史研究将视线逐渐移向文革以前形成的制度结构：高华对1949至1965年政治分层的考察揭示出阶级出身如何由土地改革中的经济分类逐步转化为国家主导的社会分层机制，王爱云以“身份社会”的概念概括阶级成分、户籍、单位、档案和政治面貌的共同作用，金大陆则通过住房、就业、婚恋、票证等日常环节展示了政治身份如何渗入上海城市居民的生活处境——这些研究共同说明，文革中的身份区隔不是运动中突然出现的，而是建立在前十七年制度积累之上的。</p>
+<p>这一转向进一步推动了对阶级成分、户籍、单位、档案和政审制度的研究。程铁军&amp;塞尔登、吴晓刚等人揭示了户籍制度造成的城乡身份差异；郭心钢等人的基层档案研究说明阶级成分在土改完成以后仍能经由复议、登记和政治运动持续发挥作用；蔡乐（Czellér）则将地主、富农身份的永久化和代际延续置于1950年代至1960年代阶级政治的演变中考察。与此同时，葛剑雄等有关政审和档案的回忆与研究，也使家庭出身如何进入升学、就业和组织发展的具体过程得到呈现。</p>
+<p>现有研究已经揭示了构成文革身份秩序的若干关键部分。不过，这些研究大多围绕某一种身份或某一项制度展开，将多种身份纳入某个较为统一的分析框架的尝试尚不充分。本文在这些研究的基础上，提出三个问题：第一，什么是“文革身份制”，并试图界定这个概念；第二，文革时期主要存在哪些身份，可以作出怎样的类型划分；第三，这些身份之间如何叠加、错位和转换从而共同作用于个人的实际处境。另，本文尚属初探，不追求穷尽所有身份类型，也不试图构建庞大而空疏封闭的理论体系。研究重点在于提出一个能够统合既有分散成果的初步类型学划分方式。</p>
+<h2 id="part-3">三、身份从何而来：文革身份制的概念与前史</h2>
+<h3>（一）何谓身份制：概念的界定</h3>
+<p>先为身份制做一个简单的概念限定。<u>本文所称“文革身份制”，是指文化大革命时期（1966—1976），国家（包括中央到基层的党政机构）、单位组织、政治组织及群众组织通过分类、登记、审查、评价和资源配置，对个人及其家庭进行的定位，并据此影响其政治资格、社会机会、资源取得和人身处境的一套制度安排与实际操作。</u>需要注意的是，这一概念的核心并不关注个人的“身份”是否被收纳入统一、完备的制度化规定，更重视它能否在一定时期内被反复识别、调用并对个人在政治运动或日常生活中产生持续影响。阶级成分、家庭出身、户籍、职业和单位身份具有较强的稳定性；党员、团员、红卫兵和群众自发组织成员等身份依托的是组织资格；“走资派”、“当权派”、“反革命”等话语标签则产生于政治运动的具体过程当中。它们的形成和持续性各不相同，但均对个人在文革时期中国的社会位置有重大影响。</p>
+<p>本文使用“身份制”这一概念试图考察这些分类如何相互联系、彼此叠加，并在不同历史情境中发生变化。其范围限于具有较强社会辨识度、能够被组织或群体反复使用，并对政治机会、资源分配或人身安全产生实际后果的身份。</p>
+<h3>（二）前十七年（1949—1966）身份秩序的积累</h3>
+<p>“走资派”“黑五类”等黑称最为人熟知的当属文革时期——但不要忽略文革前的身份标签制造，也即中共建政以后、文革以前这段时期的制度积累（甚至可以追溯至延安时期）。1949年中国共产革命胜利，共产党建政肇始，通过土地改革、政治运动、户籍制度、单位制度和档案政审制度，逐步建立了一套自上而下的覆盖全体社会成员的多维分类体系。建国前长期的战争环境至下，中共就一直把清理内部、纯洁组织看成是一项事关革命成败、胜利果实能否保持的极为关键的问题；建国后，又视之为一项成功的经验加以继承与发展——这其中也不外乎区分他者、识别敌人、制造身份。</p>
+<p>首先，土地改革和随后的阶级成分划分建立了基础性的社会分类框架：1950年8月，政务院通过《关于划分农村阶级成分的决定》，以生产资料占有、劳动方式和剥削关系为依据，将农村人口划分为地主、富农、中农、贫农和雇农。此种分类最初服务于土地再分配的政策目标，具有明确的经济计算依据，比如剥削量占总收入的比例、雇佣劳动的天数等量化标准。但这一分类从一开始就不仅仅是经济性的：划分过程中，诸如诉苦会、群众评议和干部认定等程序将经济标准与政治态度、群众评价和道德判断强力地绑定在一起（而这也是几十年来中国政治实践与操作中的经典叙事）。更关键的是，成分划分在土地改革完成后并未撤销，被转入档案，由此成为长期有效的政治身份。高华对此有论述：“执政者在政治和社会生活的广泛领域，根据形势的变化，对社会成员不断进行政治身份类别的划分和排列，有差别地给予社会成员不同的政治和经济待遇”，并将“这种强调阶级出身的思想意识和依此划分社会成员政治类别的原则”称为「阶级出身论」。</p>
+<p>“十年几见海扬尘”，前十七年直到文革，屡次发生的政治运动不断强化和扩展了这套标签体系。1950—1951的镇反运动在阶级成分基础上增加了“反革命”类别。1955年的肃反运动（肃清暗藏反革命分子运动）将政治审查的范围从农村扩展到城市机关、学校和企事业单位。反右运动（1957）制造了大批“右派分子”，将政治标签的效力扩展到知识分子和干部群体。四清运动（1963—1966）通过“重划”和“复议”，使一度相对固化的阶级分类重新进入基层政治生活，并为文革时期的扩大化处理提供了经验。蔡乐（Czellér，2022）的研究表明，阶级标签的永久化和世袭化在1957年和1962年两个重要转折点经历了强化——反右之后，阶级出身在政治评价中的权重显著上升；1962年毛泽东重提“阶级斗争”之后，已经淡化的阶级标签重新成为政治生活的核心议题。</p>
+<p>户籍制度形成的城乡二元身份结构也参与决定了身份制的形成。1958年《户口登记条例》正式确立城乡户籍区分，将全体居民划分为农业户口和非农业户口。程铁军与塞尔登（Cheng &amp; Selden，1994）指出，这一制度的深远后果是创造了一个以空间为基础的社会等级：农村人口被一定程度地限制在农业部门和乡村空间，城市人口则享有国家提供的粮食供应、就业安置、住房、医疗和教育等公共服务。户籍身份在很大程度上是先赋的：子女通常随母亲落户，农村户籍转变为城市户籍的渠道极为有限，并且受到严格的名额控制。</p>
+<p>对于管理而言，单位制度和人事档案制度使得身份分类得以落实。城市居民被纳入不同级别和类型的单位（机关、事业单位、国有企业、集体企业），单位不仅提供工资和福利，还管理个人的政治学习、档案记录、婚姻审批和外出证明；包括个人履历、家庭出身、社会关系、政治表现鉴定和历次运动中的审查结论等的人事档案，成为身份信息的集中载体。而政审制度将档案中的身份信息转化为升学、就业、入党、参军和干部选拔的具体依据。据葛剑雄回忆，文革时期的学生政审通常从父母单位档案中摘录家庭出身、政治面貌、主要社会关系和审查结论，并将材料装入学生档案，随本人转入下乡、就业或后续学习单位。相关档案学生本人根本看不到，却实际影响其发展机会。这些材料往往“使一些学生从毕业之日起就戴上了无形的枷锁，受到种种限制和不公正的待遇，被打入另册”。方长春等（2013）的定量研究进一步证实，家庭出身对教育获得和干部地位获得的影响在这一时期持续存在。</p>
+<p>至于产生身份固化的原因大致涉及制度、意识形态和社会文化三个层面。制度层面，身份被写入档案、户籍和组织记录，改变阶级成分需要经过基层组织申报、上级审批和群众评议等复杂程序，所以这种身份制具有长期且难以更改的效力。意识形态层面，阶级斗争理论以及共产党制造的斗争哲学为社会成员设定了一种二元对立的认知框架：每一个人必须在“人民”和“敌人”之间占据一个位置，不存在中立空间（似也与施米特不谋而合）。中岛圣雄（Nakajima，2015）从福柯理论出发，将这种分类机制视为一种现代治理术——通过不断划分“我们”和“他者”，国家得以维持政治动员的持续性。社会文化层面，家庭连带观念——“老子英雄儿好汉，老子反动儿混蛋”——这种血统论的极端表达使父辈的政治标签向子女延伸。这种延伸不完全是制度设计的结果：即使在政策层面强调“有成分论，不唯成分论，重在政治表现”，基层操作中也长期存在以家庭出身推断个人政治态度的惯习做法。</p>
+<p>到文革爆发前夕，以上各项制度因素已经共同构成了一套覆盖绝大部分社会成员的多维分类连续统。文革在这些制度基础上展开，并在群众运动中使原有分类进一步激化、扩散和重组。</p>
+<h2 id="part-4" data-short-title="四、身份的诸种面貌">四、文革时期身份的诸种面貌考</h2>
+<p>文革时期作用于个人的身份来源多样，既包括前十七年积累的制度身份，也包括运动中不断产生的新政治标签。本文将这些身份大致归入四类。这一划分是分析性的，各类之间存在交叉，同一个个体可能同时归于多个类别。</p>
+<h3>（一）出身与阶级身份</h3>
+<p>出身与阶级身份主要根据家庭背景和父辈的政治分类来确定，具有较强的先赋性和代际延续性。此类身份在文革前已经通过阶级成分划分确立，文革中在之前的基础上又被群众运动赋予了更强烈的政治意涵和更广泛的社会效力，但总体并无颠覆性变化。</p>
+<p>1950年阶级成分划分所形成的分类框架：地主、富农、中农、贫农、雇农是这类身份的基础。在此基础上，历次政治运动叠加了“反革命”“坏分子”“右派”等标签，形成所谓“黑五类”（地主、富农、反革命、坏分子、右派），此类对象具有更明确的政策与档案基础；与此对应的“红五类”（工人、贫下中农、革命干部、革命军人、革命烈士）群体在长时间内处于官方阶级路线和政治评价中的优势位置，但后者固定合称主要在1966年前后的红卫兵运动中流行起来，缺乏统一的中央文件定义。值得注意的是需要区分“阶级成分”与“家庭出身”二者的差别：前者是指土改时期依据经济关系对家庭或其成员的正式划分；而后者作为一种社会和政治效果，侧重指向子女继承的父辈身份标记。本人成分（个人独立生活后的职业和阶级归属）在理论和政策上可以与家庭出身有所区别，但在文革实践中，家庭出身通常被等同于本人的政治属性。</p>
+<p>此外，革干子弟和军人子弟构成了这类身份中的一个特殊群体。这类群体的家庭出身在政治评价体系中属于优势类别，但这种优势在政治运动中亦无法保证绝对稳定。知识分子家庭子女的情况更为模糊：毋庸赘言，知识分子在阶级理论中并不构成独立的阶级，但在“臭老九”等社会称谓中，其家庭背景已被视为一种隐性但有效的政治劣势。</p>
+<h3>（二）户籍、职业与单位身份</h3>
+<p>户籍、职业和单位身份构成了个人在社会经济结构中的基本定位，这一类出身主要影响就业、住房、迁移、物质供应和社会福利的获取。</p>
+<p>户籍身份将全体居民分为城市人口和农村人口，这一区分对个人生活影响的体现是多方面的：城市居民享有国家配给的粮食、食油、棉布等基本生活物资，通过单位获得住房、医疗和退休保障，其子女在城市学校就学和就业方面拥有更多机会。农村居民的口粮来自集体分配，水平因生产队条件而异，受限制无法自由迁入城市就业和居住，在医疗、教育和养老等方面的保障远低于城市居民。毛泽东大手一挥：“知识青年到农村去，接受贫下中农的再教育，很有必要”，1968年以后大规模展开的上山下乡运动进一步强化了户籍身份的筛选功能：城市初高中毕业生被动员前往农村，阶级成分在其中发挥了二次筛选作用（Bernstein, 1977）：出身较好的青年更有可能获得留城、参军或进入工矿企业的机会。</p>
+<p>职业身份包括干部、工人、农民、知识分子、学生和军人等类别。干部与工人的区分不仅涉及工资级别和劳动性质，还涉及编制身份。干部编制（行政编制或事业编制）意味着更稳定的职业保障、更高的工资等级和更广泛的福利待遇，工人编制则仅限于企业内部的工资和劳保体系。知识分子是一个在分类上较为特殊的群体——既不属于干部编制中的行政序列，也不被视为工人阶级的当然成员，在文革中被纳入“资产阶级知识分子”或“臭老九”等贬抑性标签称谓。知青的户籍和职业身份处于过渡状态：这些人保留城市户籍，但实际在农村从事农业劳动，在返城之前处于城市与农村之间的制度缝隙当中。</p>
+<p>单位将职业、户籍和行政等级整合为一个制度框架——所有的一切都服务于更强的可操作性。单位的级别和类型，如中央直属、省属、市县属、全民所有制、集体所有制等直接决定其下属员工的工资标准、住房面积、医疗条件和子女就学机会等。更重要的是，单位制承担了政治审查和身份管理的日常职能——个人档案存放于单位人事部门，政治运动中的鉴定和结论通过单位组织程序作出。</p>
+<h3>（三）组织身份</h3>
+<p>组织身份依托于特定政治组织或社会组织的成员资格。而这类身份的获得通常需要经过诸如申请、审查、批准或吸纳等程序，身份的效力取决于所在组织的政治地位和实际权力——而我们知道，激烈的政治运动浮沉会使这种身份不时陷于颠沛流变的危困之中。</p>
+<p>党员身份在文革期间具有特殊的重要性，但这一身份的效力在运动不同阶段经历了显著变化。运动初期，各级党组织受到冲击，大量党员被停职审查，党员身份对个人的保护作用已然趋于减弱。1969年中共九大以后，党组织逐步恢复，党员身份重新成为政治可靠性的重要标识——这在体制内部是显然的；共青团员身份的情况类似，但在政治等级上低于党员。</p>
+<p>红卫兵身份是文革初期最引人注目的组织身份，而这也是分化组合最为复杂、最难简单归类的身份标签。<sup id="ref-1"><a href="#note-1" aria-label="注释 1">[1]</a></sup>红卫兵最初由北京中学生于1966年5—6月自发组建，8月毛泽东接见红卫兵后迅速向全国扩散。加入红卫兵需要一定的政治条件——家庭出身是重要的筛选标准，但各地和各校的执行情况并不统一。1966年下半年至1967年初，红卫兵组织迅速分化，形成了不同派系，如北京高校中的“天派”和“地派”的成员组成、政治主张和行动方向各不相同。魏昂德（Walder，2009）的研究表明，派系形成的基础乃是学生对工作队的支持与反对态度——这在分裂过程中发挥了关键作用。</p>
+<p>造反派与保守派的分野在1966年夏秋的红卫兵运动中已经出现，到1966年底至1967年初，随着群众组织扩展和夺权运动兴起，逐渐成为各地派系冲突中的普遍称谓。造反派的矛头指向本单位或本地区的党政领导，保守派则相对倾向于维护既有权力结构。这里给出的区分是高度情境性的（更是谨慎的）：同一群体在不同时间和不同议题上可能表现出不同的政治倾向，而造反派和保守派的标签本身也是运动的产物：由对立派别、上级组织或舆论赋予，在一些情况下当事人并不接受加于自身的标签。<sup id="ref-2"><a href="#note-2" aria-label="注释 2">[2]</a></sup></p>
+<h3>（四）运动性政治身份</h3>
+<p>运动性政治身份是在政治运动的具体过程中被生产出来的标签，其特点在于形成较快、依据多变、对个人处境的冲击直接而剧烈。这里需要说明的是，红卫兵身份同样形成于政治运动中，但其取得通常以加入具体组织为前提，因而首先属于组织身份。只是“红卫兵”这一称谓在文革初期迅速扩展，逐渐成为青年政治参与者的涵括性标签。不同红卫兵组织在家庭出身、派别归属和行动方向上差异显著，其成员又可能同时被归入造反派、保守派、逍遥派、极左派等运动性政治身份。因此，可以说红卫兵身份兼有组织成员资格与运动标签两层含义，处于两类身份的交叉位置。</p>
+<p>“走资派”（走资本主义道路的当权派）是文革中核心的政治标签之一。这一概念源于毛泽东对党内存在“走资本主义道路”势力的判断，在1966年《十六条》中被正式确立为运动的主要斗争对象：“无产阶级文化大革命‘是一场触及人们灵魂的大革命’，是中国‘社会主义革命发展的一个更深入、更广阔的新阶段’，当前的目的是‘斗垮走资本主义道路的当权派’，批判资产阶级的反动学术‘权威’，批判资产阶级和一切剥削阶级的意识形态，改革教育，改革文艺，改革一切不适应社会主义经济基础的上层建筑，以利于巩固和发展社会主义制度。”。而走资派的认定标准并不明确——是否属于走资派取决于政治局势、派系力量对比和具体指控，而这其中解释空间便殊为巨大了。当权派一词在用法上略有区别：一个干部可能因为担任领导职务等因素而被归入“当权派”<sup id="ref-3"><a href="#note-3" aria-label="注释 3">[3]</a></sup>，但未必被正式定性为“走资派”；而在运动激化阶段，两者往往被混同使用。</p>
+<p>“反革命”是最严重的政治定性之一，其后果可能包括批斗、关押、判刑乃至处决。延伸到刑法教义学层面，“反革命罪”这种口袋罪入刑，是以政策替代法律、“视政策为灵魂，以法律为政策的表现形式和辅助手段”（武树臣语）的体现。而在文革中，“反革命”的适用范围和认定程序出现了显著变化：在正常时期，反革命的认定需要经过公安和司法程序，虽政策依然占据主导地位但仍然按照国家司法程序处理；在文革中则完全奉行法律虚无主义，群众专政机构、造反组织和革委会都可能作出“反革命”的指控：程序的缺失造成了大批冤假错案。</p>
+<p>“保皇派”、“牛鬼蛇神“、“反动学术权威”、“黑帮分子”等标签的认定主体和程序更为多样。保皇派通常由造反组织加于政治对手。牛鬼蛇神是一个含义模糊的集合概念，涵盖被认定为政治上不可靠或道德上有问题的人群，毫无统一的标准。反动学术权威主要指向在专业领域有影响的学者和专家，其“权威”地位本身成为政治打击的依据。这些标签的共同特征体现在：形成于运动过程之中，认定主体多元，标准不固定，直接与政治批斗和社会排斥关联。</p>
+<p>与制度身份相比，运动性政治身份具有更强的时效性、可逆性。随着政治局势的变化，如某一派别得势或失势、某一时期中央政策的收紧或松动，这类标签的政治效力和实际后果会发生显著变化。有些标签随着运动阶段的结束而自然淡出，有些则进入档案成为此后长期影响个人处境的历史问题，成为又一轮政治运动的黑材料依据。</p>
+<h2 id="part-5">五、一身而数名：多重身份的交叉、错位与转换</h2>
+<h3>（一）身份的叠加</h3>
+<p>在文革的具体历史情境中，任何个人都不只拥有一种身份。一个人的政治机会、社会资源和人身风险，通常由多重身份共同决定。</p>
+<p>个人的身份叠加方式因社会位置而异。我们不妨做这样一个架空的假设：一个1966年在北京大学就读的学生，可能同时具有以下身份：城市户籍者、干部／知识分子家庭出身、大学生、共青团员或预备党员、“新北大公社”成员等等。家庭出身影响其加入红卫兵组织的资格和政治立场的基础倾向，大学生身份将其置于运动核心地带，团员身份可能提供一定的组织保护（但也可能被动地赋予其更高的个人要求），所属派别的政治命运则直接关联了个人的安危——如此种种足以说明这些身份共同作用于该个体的运动经历。另一个例子：一个1968年被送往山西农村的上海知青——同样具有多重叠加的身份：城市户籍但实际在农村从事体力劳动、 “黑五类”家庭出身、中学毕业生、知青、在当地加入了共青团或民兵组织。首先影响其在农村的待遇和返城机会的就是家庭出身，而知青身份决定他的劳动内容、居住地点等，城市户籍则保留了<u>理论上</u>返回原籍的权利——而实际上返程只能等待政策，别无他法。</p>
+<p>多重身份的叠加效应在资源分配和风险承担上表现得尤为明显。一个家庭出身好、城市户籍、干部编制的党员，在就业、住房、医疗和子女教育等方面拥有最大的优势，在政治运动中也处于相对安全的位置。一个家庭出身差、农村户籍、没有组织身份的普通农民，在上述所有方面的处境都相当不利。但中间状态的大量个案则更为复杂：出身根正苗红但户籍在农村的贫农子弟，在基本生活保障和教育机会方面仍受制于城乡鸿沟；出身差但在城市有正式工作的工人，其阶级成分（家庭出身差）与本人成分（工人阶级的领导地位）之间显出张力；干部子弟在父母被打倒后，从优势家庭出身变为“可以教育好的子女”，从城市居民变为下乡知青，原有的组织身份可能被撤销，多种身份同时发生了逆转。</p>
+<h3>（二）身份关联与非必然对应</h3>
+<p>某些身份之间存在较强的历史关联，但这种关联不具有必然性，更不是单一决定关系。将某一身份直接等同于某种政治立场或行为选择，在经验上无法成立——这也是对身份出现误读而产生一众刻板而浅显之理解的来源。</p>
+<p>首先也是最明显的，干部子弟与早期红卫兵组织之间存在较强的正相关。早期红卫兵组织——尤其是北京中学系统最早成立的组织——主要由干部子弟发起和领导，他们对“血统论”的倡导与其自身家庭背景密切相关。但印红标（1997）和魏昂德（Walder，2009）的研究已经说明，干部子弟内部同样存在严重的政治分歧。父母在党内的派系归属、学校的具体环境、个人与工作队的互动经历，都会影响干部子弟的政治选择。将干部子弟简单等同于保守派，或以“出身论”反对者为代表的造反派，均沦为一种神学式的、对复杂历史过程的简化。</p>
+<p>而工人身份与工人造反组织之间的情况类似。在上海，王洪文领导的工人造反组织以产业工人为主要社会基础，但上海工人群体内部同样存在政治分化和组织竞争。李逊的研究表明，不同工厂的工人因产业类型、企业级别、工资水平和个人经历等的不同，对运动的态度和参与程度存在显著差异。老工人与青年工人之间也存在代际和政治取向上的分歧。将“工人阶级”作为一个同质的政治主体来叙述，同样也有忽视文革中工人群体实际分化的危险。</p>
+<p>红卫兵身份与家庭出身的关联是研究中最受关注的问题，也是需要最谨慎处理的问题。1966年7—8月间，北京一些中学的红卫兵组织确实以家庭出身为入会门槛，排斥出身不好的学生。随着运动向全国扩散和派系分化，各个红卫兵组织的成员构成和社会基础趋于复杂。随着运动发展，出身不好的学生也开始突破原有组织门槛，参加或建立新的群众组织。在此以前，一部分非“红五类”学生只能进入“红外围”等附属于红卫兵的外围组织，其政治资格和活动范围仍受到严格限制。1966年的《论红外围》以强无敌的革命气势写道，“红外围必须将自我革命任务放在一切工作的首位。红外围的成员中很大部分是非红五类出身，我们的头脑中有许多资产阶级思想。我们要革命就必须首先革自己思想的命，所以就要强调阶级烙印，不强调就是不革命！不首先革自己思想中非无产阶级思想的命，就根本谈不上革命！！”而遇罗克的《出身论》正是在这一背景下产生，其批判对象正是那种将家庭出身绝对化的社会风气。</p>
+<h3>（三）名实之间：身份的错位</h3>
+<p>身份分类与现实处境之间的矛盾，是文革身份制运作中的一个普遍现象。阶级标签与经济地位脱节是错位的典型形式。土改时期被划为地主、富农的家庭，到文革时期已经经历了近二十年的集体化改造；部分家庭的经济状况早已与贫农无异：土地被没收，财产被分配，家庭成员靠集体劳动维持生计。但由于阶级成分未被修改（四清时期的“复议”在部分地区反而进一步强化了原有标签），这些家庭在政治上仍然被归入“阶级敌人”范畴，其子女在升学、参军和就业中继续受到排斥。蔡乐（Czellér，2022）指出，这种标签的“飘移”——指脱离原有经济基础而仅具有政治功能——是文革身份暴力持续存在的重要原因。</p>
+<p>另一种错位表现为政治标签与个人实际行为之间的断裂。被划为“右派”的人可能在之后二十年中没有任何政治活动，但标签仍然保留在档案之中。被指为“反革命”的人可能仅仅是表达了对领导人的个人意见或参与了某个失势组织的活动。这种错位反映出身份分类在文革运作中的一个特点：取代个人实际行为的描述或评价，而是主要映射政治关系和权力格局。承前所述，干部子弟身份的逆转代表了另一种错位形式。当干部父母在运动中被指为走资派、叛徒或特务时，子女的身份处境便有急剧逆转的可能，原有的组织归属、社会网络和资源渠道可能在短时间内瓦解，此类例证已经屡见不鲜。这种逆转说明，文革时期的身份优势，即使是制度化程度较高的出身／身份也不具有绝对保障。政治风向的迅速变化可以在短期内数次重构身份等级。</p>
+<h3>（四）身份的转换</h3>
+<p>文革身份制同时具有固定性与流动性。阶级成分、户籍和家庭出身是相对稳定的身份类别，通常不会因单一政治事件或个人选择而发生变化。改变户籍——特别是从农村户口转为城市户口——需要通过极为有限的渠道；改变阶级成分更困难，正常的程序已经基本停滞，转而是由相对变动频繁的政策通知等传导作用决定个人的处境；家庭出身的代际传递进一步强化了这类身份的固定性。</p>
+<p>组织身份和运动性政治身份则具有较强的流动性。一个人可以在短时间内加入或退出某个群众组织，可以被赋予或摘除某种政治标签。干部在运动初期可能被停职、批斗乃至关押，在文革的后期——特别是1971年“九一三”事件之后——大批干部陆续恢复工作，其政治身份也相应恢复。知青通过招工、参军或推荐上大学等途径改变职业和户籍身份，是其人生轨迹的关键转折。1978年后毛时代的大规模平反，数以百万计的“右派”和“阶级敌人”被摘帽，真正从制度性上和叙事上进行身份的清除，是身份流动性最大规模的例证。</p>
+<p>两种特性并存，赋予文革身份制以复杂的运作逻辑。固定身份为身份制的分类体系提供了基本框架和代际延续性，流动身份则使这一体系能够对政治局势变化作出即时反应，而这一过程是通过赋予或撤销标签来调整社会成员的位置和处境来完成的。李逊关于身份评定权的研究和印红标关于民间反思思潮的考察都说明，<u>身份的可变动性既是国家实现政治控制的工具，也为主体提供了有限的策略空间：个人可以通过政治表现、组织归属等利益的计算来改善、保护自身的身份处境，而尽管这种空间在不同时期和不同群体之间分布极为不均。</u></p>
+<h2 id="part-6">六、余论：文革过后，岂止身份</h2>
+<p>关于身份问题的讨论，和基于身份的文化战争在当代已经屡见不鲜。甚至有言，身份认同危机是当代社会最大的危机。身份一经制度化，便不再只是个人的自我说明。它会进入档案、组织与日常生活，成为判断、筛选乃至处分个人的依据。文革中的诸种身份彼此叠加，又随政治风向不断翻覆；昨日所恃，今日或为罪证，既有的荣誉也可能在新的定性之下顷刻失效。身份由此获得了一种超出称谓本身的力量，足以穿透所有社会关系去改变人的处境，也改变人与人相互理解的方式。</p>
+<p>历史研究固然需要分类，但历史中的人从来无法被分类穷尽。将文革社会压缩为红与黑、造反与保守、干部与群众貌似“整齐划一”的二元对立，不过仍在重演当年的观察方式。真正值得追问的，或许正是身份如何被制造、被相信，又如何在人们的行动中发生错位和反转。制度以身份辨识个人，运动又借个人不断重写身份；两者循环相激，遂使一个时代的政治语言沉入无数人的生命经历。</p>
+<p>在后毛泽东时代，旧有身份秩序开始松动。文革时期形成的许多政治标签随着平反、摘帽和政治路线调整迅速失去效力，社会评价也不再将家庭出身置于首要地位，渐次退出历史舞台。改革开放以降，市场扩展和体制外经济的发展创造了大量就业位置，为社会流动留下了新空间，过去泾渭分明的干部、工人、农民以及不同所有制职工内部开始分化。尤其经济体制改革以来，城市中计划体制外经济的发展使得大量农村剩余劳动力流向城市乡镇，维系城乡居民身份系列的前提条件日益减弱，这也“势必导致城市中多种经济成分的存在与发展，创造了大量体制外的新就业位置。这些就业位置也意味着多种新的职业身份”（孙立平等，1994），而这些身份是原有的身份秩序无法涵摄的，因而产生了一种绝对“先赋”、强制的政治身份向相对“自赋”、较为自由的职业身份的转型，社会分层也由单一的政治分层转向政治与经济因素交错作用的格局。曾春满认为这种转型带来了新的“中间阶层”：个体户、私营企业主、地方基层干部以及重新获得社会地位的知识分子等群体上升；换言之，身份限制的松动扩大了个人向上流动的可能，也使社会结构从二元走向多元。</p>
+<p>只是，身份边界的松动并不意味着所有人从同一点重新起步。在这一过渡时期，身份秩序体现为一种新旧身份并存的交融交叉图景，而这又区别于文革及其他政治运动中单一政治身份内部的交错配置。孙立平对此有论述，“原有的身份系列及评价标准仍在起作用，……政治评价体系与利益评价体系的并存，导致人们身份系列与社会地位的多面性，也决定着人们在新的职业身份系列中的取向”（孙立平等，1994）。几十年间由户籍、单位、职业和政治位置分配出来的教育机会、社会关系、福利待遇和生活经验，已经沉入家庭和个人的生命历程；而在新时代，它们又以资本、知识、关系和职业起点等新形式参与塑造社会的分层结构。于是，后毛时代的变化更像一次漫长的改写：身份的撤销、壁垒的坍塌，但有些旧有优势或劣势则脱去原来的政治叙事，转而进入新的社会结构之中。</p>
+<p>及至今时今日，身份认同问题又横生枝蔓。职业、户籍、单位这些旧日身份固然未退出社会生活，互联网与全球文化的流动又带来了性别、性取向、民族文化、亚文化等更多认同范畴。对成长于网络时代的Z世代而言，身份成为结成同类、表达自我和安顿个人位置的凭借，有时也反过来成为焦虑之源。而当可以选择和辨认的身份愈来愈多，如何定位自身有时也会变得愈发急切。昔日的革命闯将似乎无需争取也鲜少自发自觉地思考自己是何种身份，而当下困扰青年人的问题，则常常转向个体究竟愿意以何种身份安顿自身。</p>
+<p>回望历史，文革中的身份制杂以定着与流变。它将复杂的人压缩为可供辨识的标签，又使人与人依照标签彼此观察、划分和处置。文革过去一甲子春秋，徂川已逝。灾难发端于身份对人的遮蔽，也延续于人对身份的执迷。文革过后，又岂止于身份。“凄清月色无今古，寂寞人间有死生”，世事几经流转，而分类、认同与排斥仍在以新的面貌进入历史，也进入人的生活。</p>
+<h2 id="notes">注释</h2><ol class="endnotes">
+<li id="note-1"> 需要注意的是，本文不追求给出一个完整的红卫兵派系识别的分类方式，只是指明这种特殊政治身份在文革当中的存在、发展与流变过程。关于红卫兵派别的研究也汗牛充栋，此处不再赘言。 <a href="#ref-1" aria-label="返回正文注号 1">↩</a></li>
+<li id="note-2"> 文革中红卫兵群体的派性划分具有很强的地方性和阶段性，同一组织的立场也会随工作组撤离、夺权、军队介入等局势变化而调整，所以这里给出一个谨慎的表达，并不完全准确。 <a href="#ref-2" aria-label="返回正文注号 2">↩</a></li>
+<li id="note-3"> 此处举一反例略做参考。《论新思潮——四三派宣言》为北京中学红卫兵中的“四三派”于1967年6月11日发表的一篇文章，该文体现了激进造反派对于“当权派”的一种理论阐述。文章认为，社会主义社会仍保留着资本主义社会遗留下来的分配制度和法权残余，财产与权力因而暂时集中于少数掌权者手中。作者进一步将当权派区分为两类：一类代表无产阶级和多数人的利益，只是暂时代管公共财产与权力；另一类则可能因脱离群众、受到非无产阶级思想侵蚀而逐渐蜕化，成为走资本主义道路的“当权派”。由此，“当权派”在该文中不单指一切担任领导职务的干部，而是围绕权力掌握、利益代表等角度形成的分析性称谓。 <a href="#ref-3" aria-label="返回正文注号 3">↩</a></li>
+</ol><h2 id="bibliography">参考文献</h2><ol class="bibliography">
+<li>高华：《身分和差异——1949-1965年中国社会的政治分层》，香港：香港中文大学出版社，2004年。</li>
+<li>王爱云：《试析新中国成立后我国身份社会的形成及其影响》，《中共党史研究》2011年第12期。</li>
+<li>金大陆：《非常与正常——上海“文革”时期的社会生活》（上、下册），上海：上海辞书出版社，2011年。</li>
+<li>李逊：《革命造反年代——上海文革运动史稿》，香港：牛津大学出版社，2015年。</li>
+<li>李逊：《非常的正常与正常的非常——文革中的权利错位》，2026年。</li>
+<li>遇罗克：《出身论》（1966-1967），载《中学文革报》；另见徐晓、丁东、徐友渔编《遇罗克遗作与回忆》，北京：中国文联出版公司，1999年。</li>
+<li>郭心钢：《“重划”与“复议”：“四清”时期清理农村阶级成分问题再研究》，《中共党史研究》2019年第12期。</li>
+<li>印红标：《红卫兵运动的主要流派》，爱思想网，<a href="https://www.aisixiang.com/data/10868.html" target="_blank" rel="noopener">https://www.aisixiang.com/data/10868.html</a>。</li>
+<li>印红标：《文革后续阶段的民间思潮》，《二十一世紀》117期 (2010/02) Pp. 40-48。</li>
+<li>葛剑雄：《从“学生政审”看政治运动的无情》，爱思想网，<a href="https://www.aisixiang.com/data/24058.html" target="_blank" rel="noopener">https://www.aisixiang.com/data/24058.html</a>。</li>
+<li>方长春等：《家庭背景与教育地位获得——改革前教育不平等的实证研究》，《浙江学刊》2013年第4期。</li>
+<li>吴晓刚：《中国的户籍制度与代际职业流动》，《社会学研究》2007年第6期。</li>
+<li>孙立平等：《改革以来中国社会结构的变迁》，《中国社会科学》1994年第2期。</li>
+<li>曾春满：《中國大陸分層化社會的轉型與發展》，《復興崗學報》，2013年。</li>
+<li>Andrew G. Walder, Fractured Rebellion: The Beijing Red Guard Movement, Harvard University Press, 2009.</li>
+<li>Roderick MacFarquhar &amp; Michael Schoenhals, Mao's Last Revolution, Harvard University Press, 2006.</li>
+<li>Thomas P. Bernstein, Up to the Mountains and Down to the Villages, Yale University Press, 1977.</li>
+<li>Mark Czellér,"Non-people in the People's Republic: 'Landlords' and 'rich peasants' under Maoist state socialism," DPhil dissertation, University of Oxford, 2022.</li>
+<li>Tiejun Cheng &amp; Mark Selden, "The Origins and Social Consequences of China's Hukou System," The China Quarterly, No. 139 (Sep., 1994), pp. 644-668.</li>
+<li>Seio Nakajima, "The Paradox of Class Labeling in the Mao Era: Bio-Power, Racism, and the Question of Violence," Journal of Contemporary East Asia Studies, Vol. 4, No. 1 (2015), pp. 3-20.</li>
+<li>Yiching Wu, “How State Enumeration Spoiled Mao’s ‘Last Revolution,’” <i>Journal of Modern Chinese History</i> 7, no. 2 (2013), 1-18.</li>
+</ol>
+</template>
 <script>
 // 在这里维护作品条目。
 const SITE_DATA = {
@@ -701,6 +896,7 @@ const SITE_DATA = {
       ],
 
       essays: [
+        {"id": "essay-identity", "title": "世事终怜劫未阑——初探“文化大革命”中的身份制", "tag": "文革史", "summary": "从《帽子工厂》说起，考察出身、户籍、单位与政治标签如何交织，又如何在文革中改变个人的处境。", "template": "identity-text"},
         {
           id: 'essay-phaeton',
           title: '从鲁本斯《法厄同的陨落》谈古典秩序观中的“僭越”与“尺度”',
@@ -777,6 +973,63 @@ const SITE_DATA = {
     };
 
 const $ = s=>document.querySelector(s);
+const essaySlug=new URLSearchParams(location.search).get('essay');
+const currentEssay=SITE_DATA.essays.find(item=>item.id==='essay-'+essaySlug);
+function openEssay(item){
+  const fragment=$('#essay-page').content.cloneNode(true);
+  const article=fragment.querySelector('article');
+  if(item.template)article.append(document.getElementById(item.template).content.cloneNode(true));
+  else article.innerHTML=item.content;
+  document.body.replaceChildren($('body>svg'),fragment);
+  document.title=item.title+' · 元知心史';
+  $('meta[name="description"]').content=item.summary;
+  $('.essay-title h1').textContent=item.title;
+  if(item.template){
+    const [name,subtitle]=item.title.split('——');
+    const sub=document.createElement('span');
+    sub.textContent='——'+subtitle;
+    $('.essay-title h1').replaceChildren(name,sub);
+    $('.essay-meta').remove();
+  }else{
+    $('.essay-meta').textContent=item.date.replaceAll('-','.')+'　·　'+item.tag;
+    $('.reading').classList.add('short-essay');
+  }
+  const sections=Array.from(article.querySelectorAll('h2[id]'));
+  const outline=$('#outline'),side=$('.reading aside');
+  if(!sections.length){outline.remove();side.remove()}
+  const items=sections.map(h=>{
+    const a=document.createElement('a');
+    a.href='#'+h.id;
+    a.textContent=h.dataset.shortTitle||h.textContent.split('：')[0];
+    a.title=h.textContent;
+    side.querySelector('div').append(a);
+    const full=a.cloneNode(true);
+    full.textContent=h.textContent;
+    outline.querySelector('div').append(full);
+    return a;
+  });
+  document.addEventListener('click',e=>{if(!outline.querySelector('summary').contains(e.target))outline.open=false});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&outline.open){outline.open=false;outline.querySelector('summary').focus()}
+  });
+  const progress=$('#reading-progress');
+  let previous=-1;
+  function trackReading(){
+    const range=document.documentElement.scrollHeight-innerHeight;
+    progress.style.transform='scaleX('+(range>0?Math.min(1,Math.max(0,scrollY/range)):0)+')';
+    const current=sections.findLastIndex(h=>h.getBoundingClientRect().top<=Math.max(130,innerHeight*.28));
+    if(current===previous)return;
+    items[previous]?.removeAttribute('aria-current');
+    items[current]?.setAttribute('aria-current','location');
+    previous=current;
+  }
+  addEventListener('scroll',trackReading,{passive:true});
+  addEventListener('resize',trackReading);
+  trackReading();
+}
+
+
+if(currentEssay){openEssay(currentEssay)}else{
 const art=$('.hero img'),reader=$('#reader'),picture=$('#picture'),bar=$('header'),toggle=$('.toggle');
 if(location.protocol==='file:'&&!art.src.startsWith('data:')){
   const online=()=>{art.onerror=null; art.src='https://toolbox89519.github.io/wallhaven-ym2zmk_1920x1080.png'};
@@ -805,6 +1058,10 @@ function row(d){
   const info=d.shortAuthor?d.shortAuthor:d.type?d.author.replace(/^\[.*?\]\s*/,'').split('（')[0].split(' · ')[0]:d.tag||d.category;
   const status=d.type==='book'&&d.status.includes('进行中')?'<small>译校中</small>':'';
   const title=d.type?d.title.replace(/^《(.+)》(（选译）)?$/,'$1$2').replaceAll('〈','《').replaceAll('〉','》'):d.title.replace(/^【.*?】/,'');
+  if(essays.includes(d)){
+    const description=d.template?escapeText(d.summary):'<time>'+escapeText(d.date.replaceAll('-','.'))+'</time><span>'+escapeText(d.tag)+'</span>';
+    return '<a class="row essay-link" href="?essay='+encodeURIComponent(d.id.slice(6))+'"><span class="words"><b>'+bookNames(title)+'</b><span class="metadata">'+description+'</span></span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>';
+  }
   if(fileLink(d)){
     const action=d.epub?'下载 EPUB':'阅读 PDF';
     const descriptor=d.epub?'EPUB':d.pages+' 页';
@@ -865,6 +1122,7 @@ window.addEventListener('resize',()=>{if(innerWidth>740)menu(false);else updateB
 $('.credit').onclick=$('.art-link').onclick=()=>{$('#picture img').src=art.src;picture.showModal()};
 function view(){
   const d=entries.find(e=>'#'+encodeURIComponent(e.id)===location.hash);
+  if(d&&essays.includes(d)){location.replace("?essay="+encodeURIComponent(d.id.slice(6)));return}
   if(picture.open)picture.close();
   if(!d){
     if(reader.open)reader.close();
@@ -924,13 +1182,14 @@ document.querySelectorAll('dialog').forEach(panel=>{
   };
 });
 document.addEventListener('click',e=>{
-  const a=e.target.closest('a.row,.book-info,.readmore[href^="#"]');
+  const a=e.target.closest('a.row:not(.essay-link),.book-info,.readmore[href^="#"]');
   if(!a||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
   e.preventDefault();history.pushState({reading:true},'',a.hash);view();
 });
 window.addEventListener('hashchange',view);
 window.addEventListener('pageshow',updateBar);
 view();
+}
 </script>
 </body>
 </html>
