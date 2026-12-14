@@ -79,13 +79,8 @@ h2{font-size:clamp(30px,2.8vw,44px);line-height:1.4;letter-spacing:.11em;font-we
 .binding svg{width:26px;height:26px}
 .binding.article{background:linear-gradient(90deg,#dfd7c3,transparent 9%),#efe9d9;border:1px solid #c9bfa6;color:#84694d;box-shadow:2px 2px #ece7d8,3px 3px #d5cbb9}
 .binding.article:before{border-color:#ab926d88}
-#about-contact{border-bottom:0}
-.about p{max-width:40em;font-size:18px;line-height:2.05;margin-bottom:.8em}
-#english-profile{font:21px/1.6 var(--roman);border-top:1px solid var(--line);padding-top:25px;margin-top:32px;scroll-margin-top:28px}
-#english-profile p{font-size:inherit;line-height:inherit}
-footer{padding:32px var(--gutter);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:14px;color:var(--mute)}
-.toplink{font-size:14px;gap:6px}
-.toplink:hover,.readmore{color:var(--wine)}
+#wechat-column{border-bottom:0}
+.readmore{color:var(--wine)}
 body:has(dialog[open]){overflow:hidden}
 dialog{padding:0;border:0;background:var(--paper);color:var(--ink);width:min(93vw,820px);max-width:none;max-height:90dvh;overscroll-behavior:contain}
 dialog::backdrop{background:#0a0a09bf}
@@ -133,10 +128,9 @@ h1{font-size:clamp(44px,14.8vw,80px);margin:.22em 0 .34em}
 .row{gap:14px;padding:20px 0}
 .row .arrow{width:17px}.row b{font-size:18px}
 .row .metadata{font-size:13px;gap:2px 12px}
-.about p,.prose{font-size:16px}#english-profile{font-size:19px}
+.prose{font-size:16px}
 article{padding:28px 6% 38px}
 #picture .dbar{font-size:12px;letter-spacing:0}
-footer,.toplink{font-size:13px}
 }
 @media(max-width:370px){.row .arrow{display:none}.credit{font-size:12px}.down{font-size:12px}.head em{font-size:16px}}
 @media(max-height:530px) and (orientation:landscape){
@@ -190,6 +184,87 @@ details small{white-space:nowrap;color:var(--mute)}
 .open-pdf[download] svg{transform:rotate(90deg)}
 .book-cover{height:72px;object-fit:contain}
 @media(max-width:740px){.book-cover{height:60px}.has-pdf .source{overflow-wrap:anywhere}}
+
+/* 英文简介由页首和页尾的同一锚点打开 */
+#english-profile{display:none;border-top:1px solid var(--line);padding:56px 0 72px;font:20px/1.55 var(--roman)}
+#english-profile:target{display:block}
+.profile-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;margin-bottom:30px}
+.profile-heading h2{font-size:clamp(32px,3vw,44px);letter-spacing:.01em;margin:0}
+.profile-heading em{font-size:18px;color:var(--mute)}
+.profile-body{background:#fffefa;border:1px solid var(--line);padding:clamp(24px,4vw,48px)}
+.profile-body p,.profile-body li,.profile-body blockquote{text-wrap:pretty}
+.profile-body p:last-of-type{text-wrap:balance}
+.profile-body>p:first-child{font-size:clamp(21px,1.8vw,25px);line-height:1.5}
+.profile-body h3{margin:28px 0 14px;padding-top:20px;border-top:1px solid var(--line);font:600 13px/1.6 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--wine)}
+.profile-body ul{display:grid;grid-template-columns:1fr 1fr;gap:12px 6%;margin-bottom:28px;padding-left:1em;line-height:1.35}
+.profile-body li::marker{color:var(--wine);font-size:.8em}
+.profile-body a{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+.profile-body blockquote{font-style:italic;margin:26px 0 0;padding:2px 0 2px 1em;font-size:.95em}
+.profile-body cite{white-space:nowrap}
+@media(max-width:740px){
+  #english-profile{padding:32px 0 40px;font-size:18px}
+  .profile-heading{margin-bottom:20px}.profile-heading em{font-size:16px}
+  .profile-body{background:none;border:none;padding:0}
+  .profile-body>p:first-child{font-size:20px}
+  .profile-body ul{grid-template-columns:1fr;gap:10px;margin-bottom:20px}
+  .profile-body h3{font-size:12px;letter-spacing:.09em}
+}
+
+/* 卷末 · 关于与目录 */
+footer{--rule:#ffffff29;--soft:#c0bbaf;background:#1c1e1e;color:#f7f2e7}
+.colophon{width:min(1120px,86%);margin:auto;padding:72px 0 34px}
+.end-grid{display:grid;grid-template-columns:2.05fr .78fr 1.15fr;column-gap:7%;row-gap:36px}
+.end-grid h2{margin:0 0 22px;display:flex;align-items:baseline;gap:14px;font-size:24px;line-height:40px}
+.end-grid h2 em{color:var(--soft);font:italic 18px var(--roman);letter-spacing:.01em}
+.end-grid .number{align-self:center;color:var(--gold);gap:12px;font-size:17px}
+.end-grid .number:after{width:32px}
+.about p,#contact p{color:#ddd9cf;line-height:1.95;text-wrap:balance}
+.about p span{white-space:nowrap}
+.about p+p{margin-top:.7em}
+.profile-link{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:6px 0;color:var(--gold);font:italic 18px/1.4 var(--roman)}
+.profile-link svg{width:18px;height:18px;transform:rotate(-45deg)}
+.end-menu{display:grid;gap:3px;margin:-4px 0 0;padding:0;list-style:none}
+.end-menu a{display:flex;align-items:center;min-height:38px;gap:16px;width:fit-content;letter-spacing:.1em}
+.end-menu span{color:var(--gold);font:15px var(--roman);width:21px;letter-spacing:.04em}
+#contact{min-width:0}
+#address{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:18px/1.6 var(--roman);margin:5px 0 20px;user-select:all}
+#copy-email{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #edce9690;color:var(--gold);font-size:14px;letter-spacing:.07em;min-height:40px;padding:6px 15px;border-radius:2px;transition:.2s}
+#copy-email svg{width:17px;height:17px}
+#copy-email:hover{background:var(--gold);color:#1c1e1e}
+.end-line{margin-top:50px;padding-top:28px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--soft);font-size:14px}
+.imprint,.art-link,.toplink{display:flex;align-items:center;gap:12px}
+.imprint svg{color:var(--gold);width:32px;height:32px}
+.art-link{font:15px/1.6 var(--roman);text-align:left;gap:8px}
+.art-link svg{width:16px;height:16px}
+.toplink{font-size:14px;letter-spacing:.08em;color:#f7f2e7}
+.toplink svg{color:var(--gold);width:19px;transform:rotate(-90deg)}
+footer a:hover,.art-link:hover{color:var(--gold)}
+.profile-link:hover{color:white}
+@media(max-width:1050px){
+  .colophon{width:88%;padding-top:52px}
+  .end-grid{grid-template-columns:1fr 1fr;gap:32px 7%}
+  .about{grid-column:1/-1}
+  .end-grid h2{margin-bottom:12px}
+  .end-grid h2:not(#about-title){font-size:21px}
+  .end-menu{grid-template-columns:1fr 1fr;gap:8px}
+  .end-line{margin-top:36px}
+}
+@media(max-width:740px){
+  .colophon{padding:38px 0 28px}
+  .end-grid{grid-template-columns:1fr;gap:25px}
+  .end-grid h2{gap:11px;margin-bottom:10px}
+  .end-grid .number:after{width:24px}
+  .end-grid h2 em{font-size:17px}
+  .end-menu{gap:0 12px}
+  .end-menu a{min-height:44px;gap:8px}
+  .profile-link{margin-top:10px}
+  #address{margin:2px 0 14px}
+  #copy-email{min-height:44px}
+  .end-line{display:grid;grid-template-columns:1fr auto;gap:18px 6px;padding-top:22px;margin-top:32px}
+  .imprint,.toplink{font-size:13px;gap:7px}
+  .imprint svg{width:26px;height:26px}
+  .art-link{grid-area:2/1/3/-1;justify-self:start;font-size:14px;text-wrap:balance}
+}
 </style>
 </head>
 <body>
@@ -241,19 +316,57 @@ details small{white-space:nowrap;color:var(--mute)}
 <div class="head"><span class="number">III</span><h2>公众号</h2><em lang="en">WeChat Archive</em></div>
 <div class="list"></div>
 </section>
-<section class="chapter" id="about-contact">
-<div class="head"><span class="number">IV</span><h2>关于</h2><em lang="en">About</em></div>
-<div class="about">
-<p>这里收着我的译稿、读书札记和随笔，也存放着我在微信公众号「元知心史」上发表的文章。</p>
-<p>我平日读得较多的是政治哲学与政治思想史、基督宗教史、宗教思想史和教会史，也关注文革史、宗教学与政治学。</p>
-<p id="contact" hidden></p>
-<div id="english-profile" lang="en">
-<p><i>Yuanzhi Xinshi</i> (元知心史) is my personal archive of book and article translations, reading notes, essays, and pieces from my WeChat column of the same name.</p>
-<p>My interests include political philosophy, the history of political thought, Christianity, religious thought and church history, the Cultural Revolution, religious studies, and political science.</p>
-</div></div>
+<section id="english-profile" lang="en" aria-labelledby="profile-title">
+<div class="profile-heading">
+<h2 id="profile-title">English Profile</h2>
+<em>Translations, Essays &amp; Intellectual History</em>
+</div>
+<div class="profile-body">
+<p>Welcome to my personal space for study, translation, and writing. This site serves as a systematic archive of my full-length book translations, thematic article translations, reading notes, and essays originally published on my personal WeChat column “<i>Yuanzhi Xinshi</i>” (<span lang="zh-CN">元知心史</span>).</p>
+<h3>Primary Research &amp; Reading Interests</h3>
+<ul>
+<li>Political Philosophy &amp; History of Political Thought</li>
+<li>History of Christianity, History of Religious Thought &amp; Church History</li>
+<li>History of the Cultural Revolution</li>
+<li>Religious Studies &amp; Political Science</li>
+</ul>
+<p>If you are interested in any of the translated manuscripts, essays, or related topics on this site, feel free to get in touch with me via <a id="profile-email" href="#contact">email</a>.</p>
+<blockquote>“But the path of the righteous is like the light of dawn, which shines brighter and brighter until full day. The way of the wicked is like deep darkness; they do not know over what they stumble.” <cite>(Proverbs 4:18–19)</cite></blockquote>
+</div>
 </section>
 </main>
-<footer><span>© <span id="year"></span>　元知心史</span><a class="toplink" href="#top">返回顶部<svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a></footer>
+<footer id="about-contact">
+<div class="colophon">
+<div class="end-grid">
+<section class="about" aria-labelledby="about-title">
+<h2 id="about-title"><span class="number" aria-hidden="true">IV</span>关于 <em lang="en">About</em></h2>
+<p>这里收录了我的译稿、读书札记和随笔，以及我在公众号<span>「元知心史」</span>上发表的文章。</p>
+<p>我平日读得较多的是政治哲学与政治思想史、基督宗教史、宗教思想史和教会史，也关注文革史、宗教学与政治学。</p>
+<a class="profile-link" href="#english-profile" lang="en">English Profile <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</section>
+<div role="navigation" aria-label="页尾目录">
+<h2>目录 <em lang="en">Index</em></h2>
+<ul class="end-menu">
+<li><a href="#translations"><span aria-hidden="true">I</span>译作</a></li>
+<li><a href="#essays"><span aria-hidden="true">II</span>随笔</a></li>
+<li><a href="#wechat-column"><span aria-hidden="true">III</span>公众号</a></li>
+<li><a href="#about-contact"><span aria-hidden="true">IV</span>关于</a></li>
+</ul>
+</div>
+<section id="contact" aria-labelledby="contact-title">
+<h2 id="contact-title">联系 <em lang="en">Contact</em></h2>
+<p>学术交流与译稿联系</p>
+<a id="address" href="mailto:hongbinzhao0516@gmail.com">hongbinzhao0516@gmail.com</a>
+<button id="copy-email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"/></svg><span aria-live="polite">复制邮箱</span></button>
+</section>
+</div>
+<div class="end-line">
+<span class="imprint"><svg aria-hidden="true"><use href="#sun"/></svg><span>© <span id="year"></span>　元知心史</span></span>
+<button class="art-link" lang="en" aria-label="查看封面画作，鲁本斯《法厄同的陨落》" aria-haspopup="dialog"><span>Peter Paul Rubens, <i>The Fall of Phaeton</i> (c. 1604–1605)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9V3H9M15 3H22V9M22 15V21H15M9 21H2V15"/></svg></button>
+<a class="toplink" href="#top">返回顶部<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+</div>
+</footer>
 <dialog id="reader" aria-labelledby="title">
 <div class="dbar"><span id="kind"></span><button class="close" aria-label="关闭阅读"><svg><use href="#x"/></svg></button></div>
 <article><div id="pdf-info" hidden></div><h2 id="title"></h2><p class="source"></p><p class="byline"></p><div class="prose"></div></article>
@@ -264,8 +377,7 @@ details small{white-space:nowrap;color:var(--mute)}
 <a class="readmore" href="#essay-phaeton">读随笔 · 画中的僭越与尺度<svg><use href="#arrow"/></svg></a>
 </dialog>
 <script>
-// 在这里维护作品条目。可填入供读者联络的邮箱，留空时自动隐藏。
-const email = '';
+// 在这里维护作品条目。
 const SITE_DATA = {
       translations: [
         {
@@ -713,15 +825,26 @@ document.querySelectorAll('.types button').forEach(b=>b.onclick=()=>show(b.datas
 $('#essays .list').innerHTML=essays.map(row).join('');
 $('#wechat-column .list').innerHTML=posts.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(row).join('');
 $('#year').textContent=new Date().getFullYear();
-if(email){
-  $('#contact').hidden=false;
-  $('#contact').innerHTML='译稿与学术交流　<a style="text-decoration:underline" href="mailto:'+escapeText(email)+'">'+escapeText(email)+'</a>';
-}
+let copyTimer;
+$('#copy-email').onclick=async()=>{
+  const address=$('#address'),status=$('#copy-email span');
+  clearTimeout(copyTimer);
+  try{
+    await navigator.clipboard.writeText(address.textContent);
+    status.textContent='已复制邮箱';
+  }catch{
+    const selection=window.getSelection();
+    selection.selectAllChildren(address);
+    status.textContent='已选中，请手动复制';
+  }
+  copyTimer=setTimeout(()=>status.textContent='复制邮箱',3000);
+};
+$('#profile-email').href=$('#address').href;
 function updateBar(){
   const bottom=$('.hero').getBoundingClientRect().bottom;
   bar.classList.toggle('solid',bottom<112||bar.classList.contains('expanded')||scrollY>110);
   let section='';
-  document.querySelectorAll('.chapter').forEach(el=>{if(el.getBoundingClientRect().top<=144)section=el.id});
+  document.querySelectorAll('.chapter,#english-profile:target,#about-contact').forEach(el=>{if(el.getBoundingClientRect().top<=144)section=el.id});
   if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)section='about-contact';
   document.querySelectorAll('nav a').forEach(a=>{
     if(a.hash==='#'+section)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
@@ -739,7 +862,7 @@ document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('expanded')){menu(false);toggle.focus()}});
 window.addEventListener('scroll',updateBar,{passive:true});
 window.addEventListener('resize',()=>{if(innerWidth>740)menu(false);else updateBar()});
-$('.credit').onclick=()=>{$('#picture img').src=art.src;picture.showModal()};
+$('.credit').onclick=$('.art-link').onclick=()=>{$('#picture img').src=art.src;picture.showModal()};
 function view(){
   const d=entries.find(e=>'#'+encodeURIComponent(e.id)===location.hash);
   if(picture.open)picture.close();
