@@ -43,7 +43,7 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 h1{font-size:clamp(68px,6.5vw,144px);line-height:1.35;font-weight:500;letter-spacing:.13em;margin:.18em 0 .26em -.04em}
 .intro{font-size:clamp(17px,1.35vw,26px);letter-spacing:.14em}
 .edge{position:absolute;bottom:max(5.5vh,24px);left:var(--gutter);right:var(--gutter);display:flex;align-items:center;justify-content:space-between}
-.down,.credit,.toplink,.readmore{display:inline-flex;align-items:center;gap:16px;font-weight:500;letter-spacing:.14em;font-size:15px}
+.down,.credit,.toplink{display:inline-flex;align-items:center;gap:16px;font-weight:500;letter-spacing:.14em;font-size:15px}
 .down i{display:grid;place-items:center;width:44px;height:44px;border-radius:100%;border:1px solid #fff9ed9c;transition:.25s}
 .down:hover i{background:#ffffff20;border-color:currentColor}
 .down svg,.row .arrow{transition:transform .25s}
@@ -80,7 +80,38 @@ h2{font-size:clamp(30px,2.8vw,44px);line-height:1.4;letter-spacing:.11em;font-we
 .binding.article{background:linear-gradient(90deg,#dfd7c3,transparent 9%),#efe9d9;border:1px solid #c9bfa6;color:#84694d;box-shadow:2px 2px #ece7d8,3px 3px #d5cbb9}
 .binding.article:before{border-color:#ab926d88}
 #wechat-column{border-bottom:0}
-.readmore{color:var(--wine)}
+#wechat-column h2{font-size:clamp(28px,2.65vw,40px);letter-spacing:.075em}
+.archive-filter{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.archive-filter select{background:var(--paper);font:15px var(--serif);color:var(--wine);padding:8px 16px 8px 0;border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.archive .row{display:block}
+.archive .row b{font-size:clamp(21px,1.8vw,26px)}
+.archive .row .metadata{margin:0 0 10px;gap:5px 18px}
+.archive .row p{font-size:16px;color:var(--mute);line-height:1.85;margin-top:6px}
+.archive .row:hover b{color:inherit}
+.archive .row b:hover{color:var(--wine)}
+.archive-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;margin-top:14px;color:var(--wine);font-size:15px}
+.archive-links a{display:inline-flex;align-items:center;padding:8px 0;gap:7px;white-space:nowrap}
+.archive-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.archive-links svg{width:17px;height:17px}
+.archive-links .external svg{transform:rotate(-45deg)}
+.archive-links .download svg{transform:rotate(90deg)}
+.archive-filter:has(+.list:empty){margin-bottom:0}
+@media(max-width:740px){
+ #wechat-column .head{gap:10px}
+ #wechat-column h2{font-size:25px}
+ #wechat-column .head em{font-size:16px}
+ .archive .row b{font-size:20px}
+ .archive .row p{font-size:15px}
+ .archive-links{font-size:14px;gap:0 16px}
+ .archive-links a{min-height:44px;gap:4px}
+}
+@media(max-width:370px){
+ .archive-links{gap:0 11px}
+ .archive-links svg{width:14px}
+ #wechat-column .head em{font-size:15px}
+}
+
+
 body:has(dialog[open]){overflow:hidden}
 dialog{padding:0;border:0;background:var(--paper);color:var(--ink);width:min(93vw,820px);max-width:none;max-height:90dvh;overscroll-behavior:contain}
 dialog::backdrop{background:#0a0a09bf}
@@ -370,7 +401,7 @@ footer a:hover,.art-link:hover{color:var(--gold)}
 <a class="brand" href="#top" aria-label="元知心史，返回首页"><svg class="sun"><use href="#sun"/></svg><span>元知心史</span></a>
 <button class="toggle" aria-expanded="false" aria-controls="menu" aria-label="打开导航"><svg><use href="#bars"/></svg></button>
 <nav id="menu" aria-label="主导航">
-<a href="#translations">译作</a><a href="#essays">随笔</a><a href="#wechat-column">公众号</a><a href="#about-contact">关于</a><a class="english" href="#english-profile" lang="en">English</a>
+<a href="#translations">译作</a><a href="#essays">随笔</a><a href="#wechat-column">公众号存档</a><a href="#about-contact">关于</a><a class="english" href="#english-profile" lang="en">English</a>
 </nav>
 </header>
 <section class="hero" id="top" aria-label="封面">
@@ -400,8 +431,14 @@ footer a:hover,.art-link:hover{color:var(--gold)}
 <div class="list"></div>
 </section>
 <section class="chapter" id="wechat-column">
-<div class="head"><span class="number">III</span><h2>公众号</h2><em lang="en">WeChat Archive</em></div>
-<div class="list"></div>
+<div class="head"><span class="number">III</span><h2>公众号存档</h2><em lang="en">WeChat Archive</em></div>
+<div class="archive">
+<div class="archive-filter" hidden>
+<select id="post-year" aria-label="按发表年份筛选" hidden><option value="">全部年份</option></select>
+<select id="post-topic" aria-label="按主题筛选" hidden><option value="">全部主题</option></select>
+</div>
+<div class="list" aria-live="polite"></div>
+</div>
 </section>
 <section id="english-profile" lang="en" aria-labelledby="profile-title">
 <div class="profile-heading">
@@ -436,7 +473,7 @@ footer a:hover,.art-link:hover{color:var(--gold)}
 <ul class="end-menu">
 <li><a href="#translations"><span aria-hidden="true">I</span>译作</a></li>
 <li><a href="#essays"><span aria-hidden="true">II</span>随笔</a></li>
-<li><a href="#wechat-column"><span aria-hidden="true">III</span>公众号</a></li>
+<li><a href="#wechat-column"><span aria-hidden="true">III</span>公众号存档</a></li>
 <li><a href="#about-contact"><span aria-hidden="true">IV</span>关于</a></li>
 </ul>
 </div>
@@ -1226,44 +1263,9 @@ const SITE_DATA = {
         {"id": "essay-revolution", "title": "“停滞”的革命：中国共产党第二个历史决议的历史书写及其政治神学结构", "tag": "政治神学", "template": "revolution-text", "summary": "1981年的第二个历史决议如何解释革命带来的灾难，又如何借助革命的权威，为走出革命提供理由？", "date": "2026-03-12", "byline": "文 | 澎澍", "original": "https://telegra.ph/%E5%81%9C%E6%BB%9E%E7%9A%84%E9%9D%A9%E5%91%BD%E4%B8%AD%E5%9B%BD%E5%85%B1%E4%BA%A7%E5%85%9A%E7%AC%AC%E4%BA%8C%E4%B8%AA%E5%8E%86%E5%8F%B2%E5%86%B3%E8%AE%AE%E7%9A%84%E5%8E%86%E5%8F%B2%E4%B9%A6%E5%86%99%E5%8F%8A%E5%85%B6%E6%94%BF%E6%B2%BB%E7%A5%9E%E5%AD%A6%E7%BB%93%E6%9E%84-11-14", "publisher": "赵鸿宾"}
       ],
 
+      // 公众号存档。folder 指向每篇文章的目录，内含 index.html、images/ 及可选的 PDF。
       wechatArticles: [
-        {
-          id: 'wc-manifesto',
-          title: '【元知心史】何谓“元知”与“心史”？——发刊词与阅读路线图',
-          date: '2025-09-01',
-          category: '发刊词 · 专栏缘起',
-          summary: '回溯知识的原初经验，梳理心灵在历史长河中的觉醒轨迹。「元知心史」致力于经典精读、外文学术译介与跨文明思想史对话。',
-          wechatUrl: '#',
-          content: `
-            <p><strong>原载于微信公众号「元知心史」</strong></p>
-            <p>创立「元知心史」的初衷，源于对当下碎片化信息阅读的一种自觉抽离。所谓“元知”，是指追问人类在面对宇宙、城邦与自身灵魂时的原初经验（Archē）；所谓“心史”，则是借用南宋遗民郑所南的旧题，意在表明真正的历史并非冷冰冰的编年大事记，而是人类精神秩序在时间中不断自我辨认、失落与重建的历程。</p>
-            <p>在这个专栏中，我将持续分享政治哲学、宗教史与古典学领域的读书札记、全书译稿选刊以及专题长文。</p>
-          `
-        },
-        {
-          id: 'wc-voegelin',
-          title: '【译稿选刊】沃格林论“经验的分化”与现代政治意识的危机',
-          date: '2025-10-15',
-          category: '经典译介',
-          summary: '精选埃里克·沃格林意识哲学短论译文，解析为何现代意识形态本质上是一种封闭现实、拒绝超越向度的“第二现实”建构。',
-          wechatUrl: '#',
-          content: `
-            <p><strong>原载于微信公众号「元知心史」</strong></p>
-            <p>二十世纪最深邃的政治哲学家之一埃里克·沃格林曾指出，现代政治危机的根源，在于人类试图将本属于超越领域的完满性强行拉入世俗历史之内实现。当这种冲动转化为系统性的意识形态教条时，人与真实存在之间的张力便被强行抹平。</p>
-          `
-        },
-        {
-          id: 'wc-gongyang',
-          title: '【经典细读】从《春秋》到《公羊传》：汉代经学如何塑造历史解释权',
-          date: '2025-12-03',
-          category: '经学与思想史',
-          summary: '结合约阿希姆·根茨《〈公羊传〉》译稿核心章节，探讨早期中国经典化进程中“文本”与“师说”的互动机制。',
-          wechatUrl: '#',
-          content: `
-            <p><strong>原载于微信公众号「元知心史」</strong></p>
-            <p>为什么一部字数不足两万、文辞极为简奥的《春秋》，能够在汉代一跃成为定夺政治合法性的最高经典？答案很大程度上隐藏在《公羊传》的问答体例之中。</p>
-          `
-        }
+        {"title": "随便写写 || 由奥德赛想到的", "date": "2026-08-18", "author": "亚历山大附中", "category": "随便写写", "summary": "人能否在命运的间隙里，寻得一种应然之命？", "folder": "wechat/2026/odyssey/", "wechatUrl": "https://mp.weixin.qq.com/s/Zp7xi3GTRAiGmgcdvLLucA", "pdf": "original.pdf"}
       ]
     };
 
@@ -1360,7 +1362,7 @@ Object.assign(covers,{
 function fileLink(d){return d.pdf||d.epub}
 const icons=['diamond','sun','arch','globe'],colors=['#783e32','#344655','#416053','#8b6738'];
 const books=SITE_DATA.translations.slice().sort((a,b)=>Number(!!fileLink(b))-Number(!!fileLink(a))), essays=SITE_DATA.essays, posts=SITE_DATA.wechatArticles;
-const entries=[...books,...essays,...posts];
+const entries=[...books,...essays];
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function bookNames(t){
   return escapeText(t).replace(/《[^《》]{1,7}》|〈[^〈〉]{1,7}〉|“[^“”]{1,6}”/gu,'<span style="white-space:nowrap">$&</span>');
@@ -1393,7 +1395,34 @@ function show(type){
 show('all');
 document.querySelectorAll('.types button').forEach(b=>b.onclick=()=>show(b.dataset.type));
 $('#essays .list').innerHTML=essays.map(row).join('');
-$('#wechat-column .list').innerHTML=posts.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(row).join('');
+function showArchive(){
+  const year=$('#post-year'),topic=$('#post-topic'),list=$('#wechat-column .list');
+  const sorted=posts.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  function options(select,values){
+    const keys=[...new Set(values.filter(Boolean))];
+    select.hidden=keys.length<2;
+    for(const key of keys)select.add(new Option(key,key));
+  }
+  options(year,sorted.map(p=>p.date.slice(0,4)));
+  options(topic,sorted.map(p=>p.category));
+  $('.archive-filter').hidden=year.hidden&&topic.hidden;
+  const arrow='<svg aria-hidden="true"><use href="#arrow"/></svg>';
+  function renderArchive(){
+    const chosen=sorted.filter(p=>(!year.value||p.date.startsWith(year.value))&&(!topic.value||p.category===topic.value));
+    list.innerHTML=chosen.map(p=>{
+      const folder=escapeText(p.folder),page=folder+(location.protocol==='file:'?'index.html':'');
+      const original=p.wechatUrl?.startsWith('https://mp.weixin.qq.com/')?'<a class="external" href="'+escapeText(p.wechatUrl)+'" target="_blank" rel="noopener noreferrer">微信原文'+arrow+'</a>':'';
+      const pdf=p.pdf?'<a class="download" href="'+folder+escapeText(p.pdf)+'" download="'+escapeText(p.title.replaceAll('|','｜'))+'.pdf">PDF 存档'+arrow+'</a>':'';
+      return '<div class="row"><div class="metadata"><time datetime="'+escapeText(p.date)+'">'+escapeText(p.date.replaceAll('-','.'))+'</time><span>'+escapeText(p.author)+'</span></div>'+
+        '<a href="'+page+'"><b>'+bookNames(p.title)+'</b></a><p>'+escapeText(p.summary)+'</p>'+
+        '<div class="archive-links"><a href="'+page+'">本站阅读'+arrow+'</a>'+original+pdf+'</div></div>';
+    }).join('')||'<p>暂无符合条件的文章。</p>';
+  }
+  year.onchange=topic.onchange=renderArchive;
+  renderArchive();
+}
+showArchive();
+
 $('#year').textContent=new Date().getFullYear();
 let copyTimer;
 $('#copy-email').onclick=async()=>{
@@ -1415,7 +1444,9 @@ function updateBar(){
   bar.classList.toggle('solid',bottom<112||bar.classList.contains('expanded')||scrollY>110);
   let section='';
   document.querySelectorAll('.chapter,#english-profile:target,#about-contact').forEach(el=>{if(el.getBoundingClientRect().top<=144)section=el.id});
-  if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)section='about-contact';
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-2){
+    section=location.hash==='#wechat-column'&&$('#wechat-column').getBoundingClientRect().top>=66?'wechat-column':'about-contact';
+  }
   document.querySelectorAll('nav a').forEach(a=>{
     if(a.hash==='#'+section)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
   });
@@ -1441,7 +1472,7 @@ function view(){
     if(reader.open)reader.close();
     updateBar();return;
   }
-  $('#kind').textContent=d.epub?'译著 · EPUB 电子书':d.pdf?(d.type==='article'?'译文 · 全文阅读':'译著 · 全文阅读'):d.type==='book'?'译著提要':d.type==='article'?'译文导读':d.tag?'随笔':'公众号 · 元知心史';
+  $('#kind').textContent=d.epub?'译著 · EPUB 电子书':d.pdf?(d.type==='article'?'译文 · 全文阅读':'译著 · 全文阅读'):d.type==='book'?'译著提要':'译文导读';
   $('#title').innerHTML=bookNames(d.title.replace(/^【.*?】/,''));
   $('.source').hidden=!d.originalTitle;
   $('.source').textContent=d.originalTitle||'';
@@ -1470,9 +1501,6 @@ function view(){
       '<a href="'+escapeText(fileLink(d))+'#page='+p+'" target="_blank" rel="noopener"><span>'+bookNames(name)+'</span><small>PDF '+p+'</small></a>').join('');
     $('.prose').append(contents);
   }
-  if(/^https:\/\//.test(d.wechatUrl||'')){
-    const a=document.createElement('a');a.href=d.wechatUrl;a.target='_blank';a.rel='noopener';a.textContent='阅读微信原文 ↗';a.className='readmore';$('.prose').append(a);
-  }
   if(!reader.open)reader.showModal();
   reader.scrollTop=0;
 }
@@ -1480,7 +1508,7 @@ function closePanel(panel){
   if(panel===reader){
     if(history.state?.reading){history.back();return}
     const d=entries.find(e=>'#'+e.id===location.hash);
-    const section=d?.type?'translations':d?.tag?'essays':'wechat-column';
+    const section=d?.type?'translations':'essays';
     history.replaceState(null,'','#'+section);panel.close();
     document.getElementById(section).scrollIntoView({behavior:'instant'});return;
   }
