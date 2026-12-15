@@ -1,0 +1,42 @@
+/* 公众号阅读页与首页使用相同的颜色与主题偏好 */
+@media screen{
+ :root{color-scheme:light}
+ :root[data-theme=dark]{color-scheme:dark;--paper:#181715;--ink:#e4ded3;--mute:#ada496;--line:#464136;--wine:#d1ad78}
+ [data-theme=dark] ::selection{background:#76583b;color:#fff7e7}
+ [data-theme=dark] header{box-shadow:0 1px var(--line)}
+ [data-theme=dark] figure img{mix-blend-mode:normal}
+ [data-theme=dark] article p:last-child{color:var(--ink)}
+ [data-theme=dark] blockquote{color:#d9be9e;border-color:var(--wine)}
+ header .brand{margin-right:auto}
+ header .menu{margin-left:0}
+ header .back{white-space:nowrap;display:inline-block;line-height:44px}
+ header .back svg{vertical-align:middle;margin-right:7px}
+ .theme-switch{position:relative;flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;margin:0 -8px 0 26px;border:0;padding:0;background:none;color:var(--mute);cursor:pointer}
+ .theme-switch:before{content:"";position:absolute;left:-12px;top:13px;height:16px;width:1px;background:currentColor;opacity:.42}
+ .theme-switch svg{grid-area:1/1;width:22px;height:22px;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+ .theme-switch .day,[data-theme=dark] .theme-switch .night{opacity:0;transform:rotate(-58deg) scale(.5)}
+ [data-theme=dark] .theme-switch .day{opacity:1;transform:none}
+ .theme-switch:is(:hover,:focus-visible){color:var(--wine);background:#b3905d22}
+ :focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ body,header,.menu nav,.theme-switch{transition:color .35s,background-color .35s}
+ .theme-switch svg{transition:transform .35s,opacity .3s}
+}
+@media screen and (max-width:740px){
+ header{padding:0 4.5%}
+ header .theme-switch{margin-left:5px}
+ header .theme-switch:before{display:none}
+ header .menu{margin-right:12px}
+}
+@media screen and (max-width:470px){
+ header .back span{display:none}
+ header .back svg{margin-right:2px}
+}
+@media screen and (max-width:360px){
+ header .back svg{display:none}
+ header .brand{gap:5px;letter-spacing:.04em}
+ header .menu{margin-right:10px}
+}
+@media print{.theme-switch{display:none!important}html{color-scheme:light}}
+
