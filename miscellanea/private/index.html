@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-566H8fE6OqagAn6laHI6jyv0Hpzxvs9CQIvQUWEmFxk=' 'sha256-jX2nM+1Bk7oS7Lhx5Vwqkjxlpu4ykELGKwRO9xBmOpg='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>遂意齋私藏</title>
+<script>(()=>{let pref;try{pref=localStorage.getItem('yuanzhi-theme')}catch{}document.documentElement.dataset.theme=['light','dark'].includes(pref)?pref:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();</script>
+<style>*{box-sizing:border-box}
+:root{--paper:#f8f6ef;--panel:#fffdf7;--ink:#232622;--mute:#686459;--wine:#8c392a;--line:#d8d3c6;--serif:"Noto Serif SC","Songti SC","Source Han Serif SC",STZhongsong,SimSun,serif;color-scheme:light;scroll-padding-top:85px}
+:root[data-theme=dark]{--paper:#181715;--panel:#22201d;--ink:#e4ded3;--mute:#ada496;--wine:#d1ad78;--line:#484036;color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 var(--serif)}
+[hidden]{display:none!important}
+.day,[data-theme=dark] .night{display:none}
+[data-theme=dark] .day{display:block}
+header,.tools,.tail,.access,#format,#format label{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);height:66px;border-bottom:1px solid var(--line);padding:0 5vw;font-size:15px;white-space:nowrap}
+#progress{position:absolute;bottom:-1px;left:0;height:2px;background:var(--wine);width:0}
+a,button,select,input{font:inherit;color:inherit;text-decoration:none}
+button,select{cursor:pointer;background:none;border:0;padding:0;min-height:40px}
+a:hover,button:hover,#lock,#lockEnd,#textBtn,article a{color:var(--wine)}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+svg{height:22px;width:22px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;vertical-align:middle}
+#mode{width:34px}#textBtn{font:21px Georgia,serif}
+#gate{display:grid;place-items:center;min-height:calc(100svh - 66px);padding:36px 5vw 8vh}
+.plate{width:min(100%,455px);min-width:0;padding:48px clamp(24px,6vw,62px) 34px;background:var(--panel);box-shadow:0 11px 42px #34200f0d;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-9px;border-radius:5px;text-align:center}
+.plate svg{height:48px;width:48px;color:var(--wine)}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.45;letter-spacing:.14em;padding-left:.14em;margin:21px 0 6px;text-align:center;text-wrap:balance}
+em{font:italic 19px Garamond,Georgia,serif;color:var(--mute)}
+.plate p{margin:34px 0 20px;letter-spacing:.05em}
+#secret,#enter{background:var(--paper);width:100%;height:49px;border-radius:5px;border:1px solid var(--line);padding:0 14px}
+#secret{font-family:system-ui,sans-serif;font-size:16px}
+#enter{margin-top:15px;background:var(--wine);color:var(--paper);border:0;font-weight:bold}
+#enter:disabled{opacity:.65}
+#local{display:block;text-align:left;font-size:14px}
+#file{display:block;width:100%;padding:8px 0 14px}
+#status{min-height:33px;color:var(--wine);font-size:14px;margin-top:6px}
+.plate small,.tip{color:var(--mute);font-size:13px}
+#library,.tail{margin:60px auto;width:min(760px,89%);text-align:center}
+#list{margin:47px 0 30px;border-top:1px solid var(--line)}
+#list button{display:flex;align-items:center;padding:21px 0;width:100%;border-bottom:1px solid var(--line);gap:18px;text-align:left;font-size:20px}
+#list button small{font:14px Georgia,serif;color:var(--wine)}
+#list button span{margin-left:auto;color:var(--wine)}
+#pick,.access>*{border:1px solid var(--line);border-radius:6px;padding:7px 14px;font-size:15px;color:var(--wine)}
+.access{justify-content:center;flex-wrap:wrap;margin:30px 0}
+.layout{width:min(94%,1320px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,745px) minmax(0,1fr);gap:26px}
+article{font:var(--size,18px)/var(--leading,1.95) var(--face,var(--serif));overflow-wrap:anywhere;min-width:0}
+article p{margin:.86em 0;white-space:pre-wrap;text-align:justify}
+article p.listed{padding-left:1.7em;position:relative;margin:.4em 0}
+.listed>span:first-child{position:absolute;left:0;color:var(--wine)}
+article :is(h2,h3){font-size:1.18em;line-height:1.7;margin:1.4em 0 .6em}
+article :is(h2,a,.question b){color:var(--wine)}
+article a{text-decoration:underline;text-underline-offset:4px}
+.leaf{margin-top:2em;border-top:1px solid var(--line)}
+.year h2{text-align:center;font-size:1.6em}
+.question{display:flex;gap:14px;align-items:baseline}
+.question b{font:italic 1.45em Georgia,serif}
+.flyleaf{padding:48px 12px;text-align:center;background:var(--panel);border-block:1px solid var(--line)}
+.flyleaf p{text-align:center;text-wrap:balance}
+.flyleaf h1{margin:1.2em 0}
+.flyleaf em,.flyleaf small,.flyleaf a{display:block;margin-top:1em}
+article img{display:block;max-width:100%;height:auto;margin:1em auto;cursor:zoom-in}
+article img.large{max-width:none;width:100%;cursor:zoom-out}
+#toc{position:sticky;top:92px;align-self:start;max-height:calc(100dvh - 126px);overflow:auto;scrollbar-width:thin}
+#toc button{display:block;border-left:1px solid var(--line);padding:6px 12px;color:var(--mute);width:100%;text-align:left;min-height:32px;font-size:14px}
+#toc :is(button:hover,button[aria-current]){color:var(--wine);border-color:currentColor}
+#toc summary{cursor:pointer;margin:.35em 0}
+#toc details button{padding-left:20px}
+#tocBtn{display:none}
+.tail{border-top:1px solid var(--line);padding:20px 0}
+#format,#toc.shown{position:fixed;z-index:4;top:66px;right:4vw;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 30px #0002;padding:14px 24px;width:min(90vw,320px);max-height:75dvh;overflow:auto}
+#format{flex-direction:column;align-items:stretch;gap:6px}
+option{background:var(--panel)}
+@media(max-width:1199px){.layout{width:min(89%,745px);display:block}#toc:not(.shown){display:none}#tocBtn{display:inline-block}}
+@media(max-width:520px){header{padding:0 3vw;font-size:14px;gap:4px}.tools{gap:11px}#list button{font-size:17px}.plate{padding-top:34px}.plate p{font-size:15px}#list{margin-top:30px}}
+@media(max-width:360px){.tools{gap:7px}#mode{width:26px}.plate{padding-inline:20px}.plate small{font-size:12px}}
+
+</style>
+</head>
+<body>
+<header><a class="return" href="../index.html">← 杂俎</a><div class="tools">
+<button hidden id="shelf">私藏目录</button>
+<button hidden id="tocBtn" aria-expanded="false" aria-controls="toc">目录</button>
+<button hidden id="textBtn" aria-expanded="false" aria-controls="format">Aa</button>
+<button id="mode" aria-label="切换深浅模式"><svg viewBox="0 0 24 24"><path class="night" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Zm-4-11v5m-2-2.5h4"/><g class="day"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button>
+<button id="lock" hidden>上锁</button></div><div id="progress"></div></header>
+<main>
+<section id="gate">
+ <div class="plate">
+  <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M17 25v-8a11 11 0 0 1 22 0v8m-17 0v-8a6 6 0 0 1 12 0v8"/><rect x="11" y="25" width="34" height="25" rx="4"/><circle cx="28" cy="36" r="2"/><path d="M28 38v4"/></svg>
+  <h1>遂意齋私藏</h1><em>Private Archive</em>
+  <p>此卷私藏，凭密钥启阅。</p>
+  <form id="unlock" autocomplete="off">
+   <label id="local" hidden>请选择同目录的 archive.enc<input id="file" type="file" accept=".enc"></label>
+   <input id="secret" aria-label="私藏口令" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="输入私藏口令" required>
+   <button id="enter" type="submit">启　阅</button>
+  </form>
+  <div id="status" role="status"></div>
+  <small>口令仅在本机验证，不保存在网站中。</small>
+ </div>
+</section>
+<section id="library" hidden>
+ <h1>遂意齋私藏</h1><em>Private Archive</em>
+ <div id="list"></div><button id="pick">⚄　随便看看</button>
+ <p class="tip">离开本页或闲置十分钟后自动上锁。</p>
+</section>
+<section id="reading" hidden>
+ <div id="format" hidden><label>字号 <select id="size"><option>16</option><option selected>18</option><option>20</option><option>22</option><option>24</option></select></label>
+ <label>行距 <select id="line"><option value="1.65">紧凑</option><option value="1.95" selected>标准</option><option value="2.25">宽松</option></select></label>
+ <label>字体 <select id="face"><option value="var(--serif)">宋体</option><option value="KaiTi,STKaiti,serif">楷体</option><option value="system-ui,sans-serif">黑体</option></select></label></div>
+ <div class="access"><button id="random"></button><a id="save" download>下载 PDF ↓</a></div>
+ <div class="layout"><nav aria-label="阅读目录" id="toc"></nav><article id="article"></article></div>
+ <div class="tail"><button id="back">← 私藏目录</button><button id="lockEnd">重新上锁</button></div>
+</section>
+</main>
+<script>(()=>{
+'use strict';
+const id=n=>document.getElementById(n),gate=id('gate'),library=id('library'),reading=id('reading'),article=id('article'),toc=id('toc');
+const local=location.protocol==='file:',idle=600000;
+let books=null,session=0,deadline=0,timer,download,positions=new Map(),active=null,leaves=[],hot=-1;
+const status=t=>id('status').textContent=t;
+id('local').hidden=!local;
+function theme(){
+ const isDark=document.documentElement.dataset.theme==='dark';
+ id('mode').title=isDark?'切换至浅色模式':'切换至深色模式';
+ id('mode').setAttribute('aria-label',id('mode').title)
+}
+theme();
+const system=matchMedia('(prefers-color-scheme: dark)');
+function syncMode(){
+ let pref;
+ try{pref=localStorage.getItem('yuanzhi-theme')}catch{}
+ document.documentElement.dataset.theme=['light','dark'].includes(pref)?pref:system.matches?'dark':'light';
+ theme()
+}
+addEventListener('storage',e=>{if(e.key==='yuanzhi-theme'||e.key===null)syncMode()});
+system.addEventListener('change',syncMode);
+id('mode').onclick=()=>{
+ const root=document.documentElement;
+ root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+ try{localStorage.setItem('yuanzhi-theme',root.dataset.theme)}catch{}
+ theme();
+};
+function panel(btn,target,open){
+ if(target===toc)toc.classList.toggle('shown',open);else target.hidden=!open;
+ id(btn).setAttribute('aria-expanded',String(open))
+}
+function closePanels(){panel('tocBtn',toc,false);panel('textBtn',id('format'),false)}
+function clearReader(){
+ closePanels();leaves=[];hot=-1;active=null;
+ article.replaceChildren();toc.replaceChildren();reading.hidden=true;
+ for(const k of ['shelf','tocBtn','textBtn'])id(k).hidden=true;
+ id('random').onclick=null;id('random').textContent='';
+ id('save').removeAttribute('href');id('save').removeAttribute('download');
+ id('progress').style.width='0';
+ if(download){URL.revokeObjectURL(download);download=null}
+}
+function lock(message=''){
+ ++session;clearTimeout(timer);books=null;positions.clear();deadline=0;
+ clearReader();id('list').replaceChildren();library.hidden=true;gate.hidden=false;
+ id('lock').hidden=true;id('unlock').reset();id('secret').value='';id('enter').disabled=false;
+ status(message);scrollTo(0,0)
+}
+function expire(){
+ if(!books)return;
+ if(Date.now()>=deadline)lock('闲置已满十分钟，已上锁。');
+ else{clearTimeout(timer);timer=setTimeout(expire,Math.max(1,deadline-Date.now()))}
+}
+function touch(){
+ if(!books)return;
+ if(Date.now()>=deadline){expire();return}
+ deadline=Date.now()+idle;
+}
+for(const ev of ['pointerdown','keydown','wheel','touchmove','scroll'])document.addEventListener(ev,touch,{passive:true,capture:true});
+addEventListener('pagehide',()=>lock());
+addEventListener('pageshow',e=>{if(e.persisted)lock()});
+document.addEventListener('visibilitychange',expire);
+addEventListener('focus',expire);
+id('lock').onclick=id('lockEnd').onclick=()=>lock('已上锁。');
+async function decode(buffer,pass){
+ const b=new Uint8Array(buffer);
+ if(b.length<48||new TextDecoder().decode(b.subarray(0,4))!=='SYZ1')throw Error();
+ const enc=new TextEncoder().encode(pass);
+ const seed=await crypto.subtle.importKey('raw',enc,'PBKDF2',false,['deriveKey']);
+ enc.fill(0);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:b.subarray(4,20)},seed,{name:'AES-GCM',length:256},false,['decrypt']);
+ const raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(20,32),additionalData:b.subarray(0,32),tagLength:128},key,b.subarray(32)));
+ try{return JSON.parse(new TextDecoder().decode(raw))}finally{raw.fill(0)}
+}
+id('unlock').onsubmit=async e=>{
+ e.preventDefault();
+ if(!crypto.subtle){status('请使用支持 Web Crypto 的浏览器，通过 HTTPS 打开。');return}
+ if(local&&!id('file').files.length){status('请先选择 archive.enc。');return}
+ const seq=++session;
+ let pass=id('secret').value.trim();
+ id('secret').value='';id('enter').disabled=true;status('正在启阅…');
+ let buf;
+ try{
+  if(local)buf=await id('file').files[0].arrayBuffer();
+  else{
+   const r=await fetch('archive.enc',{cache:'no-store',redirect:'error',credentials:'omit'});
+   if(!r.ok)throw Error();
+   buf=await r.arrayBuffer()
+  }
+ }catch{if(seq===session){status('密文未能载入，请检查文件后重试。');id('enter').disabled=false}return}
+ if(seq!==session)return;
+ try{
+  const set=await decode(buf,pass);
+  if(seq!==session)return;
+  if(!Array.isArray(set)||!set.length)throw Error();
+  books=set;deadline=Date.now()+idle;expire();
+  gate.hidden=true;id('lock').hidden=false;status('');
+  for(const [i,d] of books.entries()){
+   const btn=document.createElement('button'),num=document.createElement('small'),arrow=document.createElement('span');
+   num.textContent=String(i+1).padStart(2,'0');arrow.textContent='→';
+   btn.append(num,document.createTextNode(d.title),arrow);
+   btn.onclick=()=>open(i);id('list').append(btn)
+  }
+  shelf()
+ }catch{if(seq===session){lock('口令不正确，或密文已损坏。');id('secret').focus()}}
+ finally{pass='';if(seq===session)id('enter').disabled=false}
+};
+function shelf(){
+ if(!books)return;
+ if(active!==null)positions.set(active,scrollY);
+ clearReader();library.hidden=false;scrollTo(0,0)
+}
+id('shelf').onclick=id('back').onclick=shelf;
+let lastPick=-1;
+function random(n){let r=0;do{r=Math.floor(Math.random()*n)}while(n>1&&r===lastPick);lastPick=r;return r}
+id('pick').onclick=()=>{if(books)open(random(books.length))};
+function jump(el){closePanels();el?.scrollIntoView({block:'start'});track()}
+function open(i){
+ if(!books)return;
+ clearReader();active=i;const d=books[i];library.hidden=true;reading.hidden=false;
+ for(const k of ['shelf','tocBtn','textBtn'])id(k).hidden=false;
+ article.innerHTML=d.markup;
+ for(const a of article.querySelectorAll('a[href^="#"]')){
+  a.onclick=e=>{e.preventDefault();const target=id(a.getAttribute('href').slice(1));if(article.contains(target))jump(target)}
+ }
+ const bin=Uint8Array.from(atob(d.pdf),ch=>ch.charCodeAt(0));
+ download=URL.createObjectURL(new Blob([bin],{type:'application/pdf'}));bin.fill(0);
+ id('save').href=download;id('save').download=d.title+'.pdf';
+ leaves=Array.from(article.querySelectorAll('.leaf'));
+ let current='',group=toc;
+ for(const [k,leaf] of leaves.entries()){
+  const g=leaf.dataset.group;
+  if(g&&g!==current){
+   if(leaf.classList.contains('year'))group=toc;
+   else{
+    group=document.createElement('details');const label=document.createElement('summary');
+    label.textContent=g;group.append(label);group.open=k===1;toc.append(group)
+   }
+   current=g
+  }
+  const btn=document.createElement('button');btn.textContent=leaf.dataset.label;
+  btn.onclick=()=>jump(leaf);group.append(btn)
+ }
+ const q=article.querySelector('.question');
+ id('random').textContent=q?'随机一问 ⚄':'随便翻一页 ⚄';
+ id('random').onclick=()=>{
+  const choices=article.querySelectorAll(q?'.question':'.leaf:not(.year):not(#notes)');
+  if(choices.length)jump(choices[random(choices.length)])
+ };
+ scrollTo(0,positions.get(i)||0);track()
+}
+function track(){
+ if(active===null)return;
+ const range=document.documentElement.scrollHeight-innerHeight;
+ id('progress').style.width=100*Math.max(0,Math.min(1,scrollY/(range||1)))+'%';
+ const index=leaves.findLastIndex(l=>l.getBoundingClientRect().top<=110);
+ if(index===hot)return;
+ hot=index;const buttons=toc.querySelectorAll('button');
+ buttons.forEach((b,i)=>{if(i===index){
+  b.setAttribute('aria-current','location');
+  const group=b.closest('details');if(group)group.open=true;
+  const r=b.getBoundingClientRect(),t=toc.getBoundingClientRect();
+  if(r.bottom>t.bottom||r.top<t.top)toc.scrollTop+=r.top-t.top-t.height/3
+ }else b.removeAttribute('aria-current')})
+}
+addEventListener('scroll',track,{passive:true});
+id('tocBtn').onclick=()=>{const open=!toc.classList.contains('shown');closePanels();panel('tocBtn',toc,open);hot=-2;track()};
+id('textBtn').onclick=()=>{const open=id('format').hidden;closePanels();panel('textBtn',id('format'),open)};
+document.addEventListener('click',e=>{if(!e.target.closest('#toc,#format,#tocBtn,#textBtn'))closePanels()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!id('format').hidden||toc.classList.contains('shown'))closePanels();else if(books)lock('已上锁。')}});
+for(const [k,prop] of [['size','--size'],['line','--leading'],['face','--face']])id(k).onchange=()=>article.style.setProperty(prop,id(k).value+(k==='size'?'px':''));
+})();</script>
+</body></html>
